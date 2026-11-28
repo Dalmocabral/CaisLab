@@ -1,33 +1,10 @@
 {
-  "updatedAt": "28/11/2026 14:44",
+  "updatedAt": "28/11/2026 22:17",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 9,
+  "count": 8,
   "maneuvers": [
     {
-      "dateTime": "28/11 12:00",
-      "name": "MAERSK EVERGLADES",
-      "draft": 11.3,
-      "loa": 200.0,
-      "beam": 36.4,
-      "maneuver": "E",
-      "berthFrom": "",
-      "berthTo": "TECONTPROLONG",
-      "berthingSide": "boreste",
-      "imo": "9928205",
-      "type": "CONTAINER SHIP (FULLY CELLULAR)",
-      "flag": "PANAMA",
-      "terminal": "rio",
-      "service": "CONOSUR",
-      "serviceFull": "ABAC CONOSUR",
-      "consorcio": "Maersk / Sealand / Hapag-Lloyd",
-      "voyage": "648W",
-      "operator": "MSK",
-      "deadline": "27/11/26 11:00",
-      "gateOpening": "21/11/26 07:00",
-      "lineupBerth": "PROLONGAM"
-    },
-    {
-      "dateTime": "29/11 06:00",
+      "dateTime": "29/11 08:00",
       "name": "NAVIOS VERMILION",
       "draft": 11.5,
       "loa": 260.05,
@@ -50,7 +27,7 @@
       "lineupBerth": "TECON1.2"
     },
     {
-      "dateTime": "29/11 08:00",
+      "dateTime": "29/11 10:00",
       "name": "EVER FINE",
       "draft": 14.5,
       "loa": 333.95,
