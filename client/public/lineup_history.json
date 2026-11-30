@@ -783,7 +783,7 @@
     "updatedAt": "27/11/2026 15:49"
   },
   {
-    "rowNum": 114,
+    "rowNum": 115,
     "navio": "NAVIOS VERMILION",
     "viagem": "165N",
     "joint": "LUX",
@@ -794,20 +794,20 @@
     "berco": "TECON1.2",
     "aberturaGate": "23/11/26 00:01",
     "deadline": "27/11/26 17:00",
-    "previsaoChegada": "30/11/26 12:30",
+    "previsaoChegada": "30/11/26 14:30",
     "chegada": "",
-    "previsaoAtracacao": "30/11/26 14:00",
+    "previsaoAtracacao": "30/11/26 16:30",
     "atracacao": "",
     "inicioOperacao": "",
     "termino": "",
-    "previsaoSaida": "01/12/26 01:00",
+    "previsaoSaida": "01/12/26 09:30",
     "saida": "",
     "cargas": 0,
     "descargas": 0,
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 1,
@@ -861,7 +861,7 @@
     "remocoes": 41,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 2,
@@ -888,7 +888,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 3,
@@ -915,7 +915,7 @@
     "remocoes": 6,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 4,
@@ -942,7 +942,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 5,
@@ -969,7 +969,7 @@
     "remocoes": 4,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 6,
@@ -996,7 +996,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 7,
@@ -1023,7 +1023,7 @@
     "remocoes": 14,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 8,
@@ -1050,7 +1050,7 @@
     "remocoes": 57,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 9,
@@ -1077,7 +1077,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 27,
@@ -1104,7 +1104,7 @@
     "remocoes": 2,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 11,
@@ -1131,7 +1131,7 @@
     "remocoes": 132,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 12,
@@ -1158,7 +1158,7 @@
     "remocoes": 512,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 13,
@@ -1185,7 +1185,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 14,
@@ -1212,7 +1212,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 15,
@@ -1239,7 +1239,7 @@
     "remocoes": 4,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 16,
@@ -1266,7 +1266,7 @@
     "remocoes": 10,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 17,
@@ -1293,7 +1293,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 18,
@@ -1320,7 +1320,7 @@
     "remocoes": 8,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 21,
@@ -1347,7 +1347,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 20,
@@ -1374,7 +1374,7 @@
     "remocoes": 218,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 22,
@@ -1401,7 +1401,7 @@
     "remocoes": 6,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 23,
@@ -1428,7 +1428,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 24,
@@ -1455,7 +1455,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 25,
@@ -1482,7 +1482,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 26,
@@ -1509,7 +1509,7 @@
     "remocoes": 26,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 28,
@@ -1536,7 +1536,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 29,
@@ -1563,7 +1563,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 30,
@@ -1590,7 +1590,7 @@
     "remocoes": 14,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 31,
@@ -1617,7 +1617,7 @@
     "remocoes": 8,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 32,
@@ -1644,7 +1644,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 33,
@@ -1671,7 +1671,7 @@
     "remocoes": 14,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 34,
@@ -1698,7 +1698,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 35,
@@ -1725,7 +1725,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 36,
@@ -1752,7 +1752,7 @@
     "remocoes": 488,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 37,
@@ -1779,7 +1779,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 38,
@@ -1806,7 +1806,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 39,
@@ -1833,7 +1833,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 40,
@@ -1860,7 +1860,7 @@
     "remocoes": 2,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 41,
@@ -1887,7 +1887,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 42,
@@ -1914,7 +1914,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 43,
@@ -1941,7 +1941,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 44,
@@ -1968,7 +1968,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 45,
@@ -1995,7 +1995,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 46,
@@ -2022,7 +2022,7 @@
     "remocoes": 6,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 47,
@@ -2049,7 +2049,7 @@
     "remocoes": 14,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 48,
@@ -2076,7 +2076,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 49,
@@ -2103,7 +2103,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 50,
@@ -2130,7 +2130,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 51,
@@ -2157,7 +2157,7 @@
     "remocoes": 352,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 52,
@@ -2184,7 +2184,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 53,
@@ -2211,7 +2211,7 @@
     "remocoes": 503,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 54,
@@ -2238,7 +2238,7 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 55,
@@ -2265,7 +2265,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 56,
@@ -2292,7 +2292,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 57,
@@ -2319,7 +2319,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 58,
@@ -2346,7 +2346,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 59,
@@ -2373,7 +2373,7 @@
     "remocoes": 2,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 60,
@@ -2400,7 +2400,7 @@
     "remocoes": 86,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 61,
@@ -2427,7 +2427,7 @@
     "remocoes": 4,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 62,
@@ -2454,7 +2454,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 63,
@@ -2481,7 +2481,7 @@
     "remocoes": 692,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 64,
@@ -2508,7 +2508,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 65,
@@ -2535,7 +2535,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 66,
@@ -2562,7 +2562,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 67,
@@ -2589,7 +2589,7 @@
     "remocoes": 464,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 68,
@@ -2616,7 +2616,7 @@
     "remocoes": 712,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 69,
@@ -2643,7 +2643,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 71,
@@ -2670,7 +2670,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 72,
@@ -2697,7 +2697,7 @@
     "remocoes": 208,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 73,
@@ -2724,7 +2724,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 74,
@@ -2751,7 +2751,7 @@
     "remocoes": 86,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 75,
@@ -2778,7 +2778,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 76,
@@ -2805,7 +2805,7 @@
     "remocoes": 8,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 77,
@@ -2832,7 +2832,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 83,
@@ -2859,7 +2859,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 79,
@@ -2886,7 +2886,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 80,
@@ -2913,7 +2913,7 @@
     "remocoes": 32,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 81,
@@ -2940,7 +2940,7 @@
     "remocoes": 162,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 82,
@@ -2967,7 +2967,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 86,
@@ -2989,12 +2989,12 @@
     "termino": "",
     "previsaoSaida": "27/11/26 16:00",
     "saida": "27/11/26 16:00",
-    "cargas": 0,
+    "cargas": 4,
     "descargas": 0,
     "remocoes": 0,
     "estado": "EM OPERACAO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 85,
@@ -3021,7 +3021,7 @@
     "remocoes": 598,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 84,
@@ -3048,7 +3048,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 105,
@@ -3075,7 +3075,7 @@
     "remocoes": 42,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 118,
@@ -3129,7 +3129,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 89,
@@ -3156,7 +3156,7 @@
     "remocoes": 26,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 90,
@@ -3183,7 +3183,7 @@
     "remocoes": 102,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 91,
@@ -3210,7 +3210,7 @@
     "remocoes": 22,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 93,
@@ -3237,7 +3237,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 92,
@@ -3264,7 +3264,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 94,
@@ -3291,7 +3291,7 @@
     "remocoes": 26,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 95,
@@ -3318,7 +3318,7 @@
     "remocoes": 52,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 97,
@@ -3345,7 +3345,7 @@
     "remocoes": 306,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 96,
@@ -3372,7 +3372,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 125,
@@ -3426,7 +3426,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 101,
@@ -3453,7 +3453,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 102,
@@ -3480,7 +3480,7 @@
     "remocoes": 22,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 103,
@@ -3507,7 +3507,7 @@
     "remocoes": 62,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 107,
@@ -3534,7 +3534,7 @@
     "remocoes": 102,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 104,
@@ -3561,7 +3561,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 106,
@@ -3588,7 +3588,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 109,
@@ -3615,7 +3615,7 @@
     "remocoes": 42,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 108,
@@ -3642,7 +3642,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 112,
@@ -3662,17 +3662,17 @@
     "atracacao": "28/11/26 13:30",
     "inicioOperacao": "28/11/26 14:31",
     "termino": "",
-    "previsaoSaida": "30/11/26 08:00",
-    "saida": "",
+    "previsaoSaida": "30/11/26 10:10",
+    "saida": "30/11/26 10:10",
     "cargas": 181,
     "descargas": 151,
     "remocoes": 90,
     "estado": "EM OPERACAO",
-    "tipoItemLineup": 1,
-    "updatedAt": "30/11/2026 05:06"
+    "tipoItemLineup": 2,
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 121,
+    "rowNum": 120,
     "navio": "CMA CGM SANTOS",
     "viagem": "BRA0D0N99",
     "joint": "BCO",
@@ -3683,23 +3683,23 @@
     "berco": "TECON1.2",
     "aberturaGate": "22/11/26 06:00",
     "deadline": "27/11/26 12:00",
-    "previsaoChegada": "01/12/26 16:00",
+    "previsaoChegada": "01/12/26 13:30",
     "chegada": "",
-    "previsaoAtracacao": "01/12/26 04:30",
+    "previsaoAtracacao": "01/12/26 14:30",
     "atracacao": "",
     "inicioOperacao": "",
     "termino": "",
-    "previsaoSaida": "01/12/26 14:00",
+    "previsaoSaida": "02/12/26 03:00",
     "saida": "",
     "cargas": 0,
     "descargas": 0,
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 115,
+    "rowNum": 114,
     "navio": "EVER FINE",
     "viagem": "1717-029W",
     "joint": "SE1",
@@ -3710,23 +3710,23 @@
     "berco": "PROLONGAM",
     "aberturaGate": "23/11/26 00:01",
     "deadline": "27/11/26 12:00",
-    "previsaoChegada": "30/11/26 14:30",
+    "previsaoChegada": "30/11/26 12:30",
     "chegada": "",
-    "previsaoAtracacao": "30/11/26 16:00",
+    "previsaoAtracacao": "30/11/26 14:30",
     "atracacao": "",
     "inicioOperacao": "",
     "termino": "",
-    "previsaoSaida": "01/12/26 07:00",
+    "previsaoSaida": "01/12/26 15:30",
     "saida": "",
     "cargas": 0,
     "descargas": 0,
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 117,
+    "rowNum": 125,
     "navio": "COSCO SHIPPING MEXICO",
     "viagem": "010E",
     "joint": "S2N",
@@ -3737,23 +3737,23 @@
     "berco": "PROLONGAM",
     "aberturaGate": "24/11/26 07:00",
     "deadline": "30/11/26 12:00",
-    "previsaoChegada": "01/12/26 07:00",
+    "previsaoChegada": "03/12/26 16:30",
     "chegada": "",
-    "previsaoAtracacao": "01/12/26 09:00",
+    "previsaoAtracacao": "03/12/26 18:30",
     "atracacao": "",
     "inicioOperacao": "",
     "termino": "",
-    "previsaoSaida": "02/12/26 13:00",
+    "previsaoSaida": "04/12/26 16:00",
     "saida": "",
     "cargas": 0,
     "descargas": 0,
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 120,
+    "rowNum": 119,
     "navio": "CMA CGM SILVER",
     "viagem": "0BDPNW1MA",
     "joint": "S2S",
@@ -3764,9 +3764,9 @@
     "berco": "PROLONGAM",
     "aberturaGate": "24/11/26 00:01",
     "deadline": "27/11/26 12:00",
-    "previsaoChegada": "01/12/26 16:00",
+    "previsaoChegada": "01/12/26 13:30",
     "chegada": "",
-    "previsaoAtracacao": "01/12/26 18:00",
+    "previsaoAtracacao": "01/12/26 15:30",
     "atracacao": "",
     "inicioOperacao": "",
     "termino": "",
@@ -3777,7 +3777,7 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 116,
@@ -3804,10 +3804,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 134,
+    "rowNum": 135,
     "navio": "NC BRAVO",
     "viagem": "030N",
     "joint": "NCS",
@@ -3831,10 +3831,10 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 118,
+    "rowNum": 117,
     "navio": "COSCO SHIPPING URUGUAY",
     "viagem": "011W",
     "joint": "S2S",
@@ -3858,10 +3858,10 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 119,
+    "rowNum": 118,
     "navio": "NC BRUMA",
     "viagem": "030S",
     "joint": "NCS",
@@ -3885,7 +3885,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 135,
@@ -3939,10 +3939,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 127,
+    "rowNum": 128,
     "navio": "SEASPAN EMPIRE",
     "viagem": "649W",
     "joint": "COS",
@@ -3966,10 +3966,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 128,
+    "rowNum": 129,
     "navio": "CMA CGM PUCCINI",
     "viagem": "0GBH1N1MA",
     "joint": "BZX",
@@ -3993,10 +3993,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 129,
+    "rowNum": 130,
     "navio": "GARNET",
     "viagem": "1E",
     "joint": "ZFS",
@@ -4020,10 +4020,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 131,
+    "rowNum": 132,
     "navio": "CMA CGM VERACRUZ",
     "viagem": "BRA150N99",
     "joint": "BCO",
@@ -4047,10 +4047,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 130,
+    "rowNum": 131,
     "navio": "ANDROUSA",
     "viagem": "371N",
     "joint": "LUX",
@@ -4074,10 +4074,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 133,
+    "rowNum": 134,
     "navio": "COSCO SHIPPING PERU",
     "viagem": "010W",
     "joint": "S2S",
@@ -4101,10 +4101,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 135,
+    "rowNum": 137,
     "navio": "TENO",
     "viagem": "22E",
     "joint": "ZFS",
@@ -4128,10 +4128,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 139,
+    "rowNum": 141,
     "navio": "ALESSIA",
     "viagem": "042N",
     "joint": "BZX",
@@ -4155,10 +4155,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 140,
+    "rowNum": 142,
     "navio": "DUSSELDORF EXPRESS",
     "viagem": "650W",
     "joint": "COS",
@@ -4182,10 +4182,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 141,
+    "rowNum": 143,
     "navio": "CMA CGM SILVER",
     "viagem": "0BDPOE1MA",
     "joint": "S2N",
@@ -4209,10 +4209,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 142,
+    "rowNum": 144,
     "navio": "MERCOSUL FORTALEZA",
     "viagem": "131226",
     "joint": "BCO",
@@ -4236,10 +4236,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 143,
+    "rowNum": 145,
     "navio": "NYK RUMINA",
     "viagem": "079N",
     "joint": "LUX",
@@ -4263,10 +4263,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 144,
+    "rowNum": 147,
     "navio": "COSCO SHIPPING URUGUAY",
     "viagem": "011E",
     "joint": "S2N",
@@ -4275,9 +4275,9 @@
     "consorcio": "CMA CGM / COSCO / Evergreen / PIL / Yang Ming",
     "operador": "COS",
     "berco": "",
-    "aberturaGate": "08/12/26 03:00",
-    "deadline": "11/12/26 12:00",
-    "previsaoChegada": "14/12/26 11:00",
+    "aberturaGate": "09/12/26 00:00",
+    "deadline": "14/12/26 12:00",
+    "previsaoChegada": "15/12/26 07:00",
     "chegada": "",
     "previsaoAtracacao": "",
     "atracacao": "",
@@ -4290,10 +4290,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 145,
+    "rowNum": 146,
     "navio": "MAERSK FREEPORT",
     "viagem": "649N",
     "joint": "TGO",
@@ -4317,10 +4317,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 146,
+    "rowNum": 148,
     "navio": "NC BREDA",
     "viagem": "031N",
     "joint": "NCS",
@@ -4344,7 +4344,7 @@
     "remocoes": 0,
     "estado": "CANCELADO",
     "tipoItemLineup": 3,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 156,
@@ -4374,7 +4374,7 @@
     "updatedAt": "23/11/2026 04:44"
   },
   {
-    "rowNum": 148,
+    "rowNum": 150,
     "navio": "COSCO SHIPPING RHINE",
     "viagem": "043W",
     "joint": "SE1",
@@ -4398,10 +4398,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 149,
+    "rowNum": 160,
     "navio": "CMA CGM OSMIUM",
     "viagem": "0BDPVW1MA",
     "joint": "S2S",
@@ -4410,9 +4410,9 @@
     "consorcio": "CMA CGM / COSCO / Evergreen / PIL / Yang Ming",
     "operador": "CMA",
     "berco": "",
-    "aberturaGate": "09/12/26 10:00",
-    "deadline": "11/12/26 12:00",
-    "previsaoChegada": "17/12/26 10:00",
+    "aberturaGate": "12/12/26 00:00",
+    "deadline": "18/12/26 17:00",
+    "previsaoChegada": "22/12/26 10:00",
     "chegada": "",
     "previsaoAtracacao": "",
     "atracacao": "",
@@ -4425,10 +4425,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 152,
+    "rowNum": 153,
     "navio": "LORI",
     "viagem": "651W",
     "joint": "COS",
@@ -4452,10 +4452,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 153,
+    "rowNum": 154,
     "navio": "CMA CGM FRANCOISE SAGAN",
     "viagem": "0GBH3N1MA",
     "joint": "BZX",
@@ -4479,10 +4479,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 154,
+    "rowNum": 155,
     "navio": "MERCOSUL GUARUJA",
     "viagem": "201226",
     "joint": "BCO",
@@ -4506,10 +4506,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 155,
+    "rowNum": 156,
     "navio": "XIN WEI HAI",
     "viagem": "174N",
     "joint": "LUX",
@@ -4533,10 +4533,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 156,
+    "rowNum": 157,
     "navio": "COSCO SHIPPING PERU",
     "viagem": "010E",
     "joint": "S2N",
@@ -4560,10 +4560,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 157,
+    "rowNum": 158,
     "navio": "MAERSK MONTE AZUL",
     "viagem": "650N",
     "joint": "TGO",
@@ -4587,10 +4587,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 158,
+    "rowNum": 136,
     "navio": "NC BRISA",
     "viagem": "032N",
     "joint": "NCS",
@@ -4599,9 +4599,9 @@
     "consorcio": "Norcoast",
     "operador": "NCO",
     "berco": "",
-    "aberturaGate": "16/12/26 07:00",
-    "deadline": "21/12/26 12:00",
-    "previsaoChegada": "22/12/26 07:00",
+    "aberturaGate": "03/12/26 00:00",
+    "deadline": "08/12/26 12:00",
+    "previsaoChegada": "09/12/26 12:00",
     "chegada": "",
     "previsaoAtracacao": "",
     "atracacao": "",
@@ -4614,7 +4614,7 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 159,
@@ -4641,10 +4641,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 161,
+    "rowNum": 162,
     "navio": "KOTA ELAN",
     "viagem": "0002W",
     "joint": "SE1",
@@ -4668,10 +4668,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 164,
+    "rowNum": 165,
     "navio": "MAERSK REDWOOD",
     "viagem": "652W",
     "joint": "COS",
@@ -4695,10 +4695,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 165,
+    "rowNum": 166,
     "navio": "APL NEW JERSEY",
     "viagem": "0GBH5N1MA",
     "joint": "BZX",
@@ -4722,10 +4722,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 166,
+    "rowNum": 167,
     "navio": "NYK DIANA",
     "viagem": "026N",
     "joint": "LUX",
@@ -4749,10 +4749,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 167,
+    "rowNum": 168,
     "navio": "CMA CGM SANTOS",
     "viagem": "281226",
     "joint": "BCO",
@@ -4776,10 +4776,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 168,
+    "rowNum": 169,
     "navio": "MAERSK MONTE ALEGRE",
     "viagem": "651N",
     "joint": "TGO",
@@ -4803,10 +4803,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 169,
+    "rowNum": 170,
     "navio": "COSCO SHIPPING ARGENTINA",
     "viagem": "012W",
     "joint": "S2S",
@@ -4830,10 +4830,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 170,
+    "rowNum": 171,
     "navio": "CMA CGM OSMIUM",
     "viagem": "0BDPWE1MA",
     "joint": "S2N",
@@ -4857,10 +4857,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 171,
+    "rowNum": 172,
     "navio": "EVER FAR",
     "viagem": "1723-033W",
     "joint": "SE1",
@@ -4884,10 +4884,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 174,
+    "rowNum": 175,
     "navio": "MAERSK ACADIA",
     "viagem": "653W",
     "joint": "COS",
@@ -4911,10 +4911,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 175,
+    "rowNum": 176,
     "navio": "CARDIFF",
     "viagem": "0GBH7N1MA",
     "joint": "BZX",
@@ -4938,10 +4938,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 176,
+    "rowNum": 177,
     "navio": "CMA CGM VERACRUZ",
     "viagem": "030127",
     "joint": "BCO",
@@ -4965,10 +4965,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 177,
+    "rowNum": 178,
     "navio": "COSCO SHIPPING CHILE",
     "viagem": "009E",
     "joint": "S2N",
@@ -4992,10 +4992,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 147,
+    "rowNum": 149,
     "navio": "NC BRAVO",
     "viagem": "031N",
     "joint": "NCS",
@@ -5019,10 +5019,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 179,
+    "rowNum": 180,
     "navio": "MERCOSUL FORTALEZA",
     "viagem": "100127",
     "joint": "BCO",
@@ -5046,10 +5046,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 180,
+    "rowNum": 181,
     "navio": "XIN CHONG QING",
     "viagem": "188N",
     "joint": "LUX",
@@ -5073,10 +5073,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 181,
+    "rowNum": 182,
     "navio": "COSCO SHIPPING ARGENTINA",
     "viagem": "012E",
     "joint": "S2N",
@@ -5100,10 +5100,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 182,
+    "rowNum": 183,
     "navio": "MAERSK FORTALEZA",
     "viagem": "653N",
     "joint": "TGO",
@@ -5127,10 +5127,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 122,
+    "rowNum": 121,
     "navio": "NC BRUMA",
     "viagem": "031N",
     "joint": "NCS",
@@ -5154,10 +5154,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 183,
+    "rowNum": 184,
     "navio": "COSCO SHIPPING BRAZIL",
     "viagem": "013E",
     "joint": "S2N",
@@ -5181,10 +5181,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 184,
+    "rowNum": 185,
     "navio": "EVER FIT",
     "viagem": "1725-028W",
     "joint": "SE1",
@@ -5208,10 +5208,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 191,
+    "rowNum": 192,
     "navio": "ZIM WILMINGTON",
     "viagem": "29E",
     "joint": "ZFS",
@@ -5235,10 +5235,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 185,
+    "rowNum": 186,
     "navio": "MAERSK EVERGLADES",
     "viagem": "702W",
     "joint": "COS",
@@ -5262,10 +5262,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 186,
+    "rowNum": 187,
     "navio": "MERCOSUL GUARUJA",
     "viagem": "170127",
     "joint": "BCO",
@@ -5289,10 +5289,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 187,
+    "rowNum": 188,
     "navio": "XIN CHANG SHA",
     "viagem": "416N",
     "joint": "LUX",
@@ -5316,10 +5316,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 188,
+    "rowNum": 189,
     "navio": "MAERSK FRANKFURT",
     "viagem": "701N",
     "joint": "TGO",
@@ -5343,10 +5343,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 189,
+    "rowNum": 190,
     "navio": "EVER FAME",
     "viagem": "1726-031W",
     "joint": "SE1",
@@ -5370,10 +5370,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 190,
+    "rowNum": 191,
     "navio": "SEASPAN EMPIRE",
     "viagem": "704W",
     "joint": "COS",
@@ -5397,10 +5397,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 193,
+    "rowNum": 194,
     "navio": "NAVIOS DOMINO",
     "viagem": "027N",
     "joint": "LUX",
@@ -5424,10 +5424,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 194,
+    "rowNum": 195,
     "navio": "DANUBE",
     "viagem": "26W",
     "joint": "ZFS",
@@ -5451,10 +5451,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 198,
+    "rowNum": 199,
     "navio": "NAVIOS VERMILION",
     "viagem": "166N",
     "joint": "LUX",
@@ -5478,10 +5478,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 203,
+    "rowNum": 204,
     "navio": "ANDROUSA",
     "viagem": "372N",
     "joint": "LUX",
@@ -5505,7 +5505,7 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 123,
@@ -5532,7 +5532,7 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 87,
@@ -5559,7 +5559,7 @@
     "remocoes": 3,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 100,
@@ -5586,7 +5586,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 110,
@@ -5613,7 +5613,7 @@
     "remocoes": 0,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 111,
@@ -5640,10 +5640,10 @@
     "remocoes": 112,
     "estado": "FECHADO",
     "tipoItemLineup": 2,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 126,
+    "rowNum": 127,
     "navio": "LOGIN PANTANAL",
     "viagem": "627S",
     "joint": "FED",
@@ -5667,10 +5667,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 137,
+    "rowNum": 139,
     "navio": "COSCO MALAYSIA",
     "viagem": "111W",
     "joint": "SE1",
@@ -5679,9 +5679,9 @@
     "consorcio": "CMA CGM / Evergreen / COSCO / PIL",
     "operador": "COS",
     "berco": "PROLONGAM",
-    "aberturaGate": "03/12/26 03:00",
-    "deadline": "08/12/26 12:00",
-    "previsaoChegada": "11/12/26 06:00",
+    "aberturaGate": "05/12/26 00:00",
+    "deadline": "11/12/26 12:00",
+    "previsaoChegada": "11/12/26 06:30",
     "chegada": "",
     "previsaoAtracacao": "11/12/26 07:30",
     "atracacao": "",
@@ -5694,10 +5694,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 173,
+    "rowNum": 174,
     "navio": "ZIM NORFOLK",
     "viagem": "23E",
     "joint": "ZFS",
@@ -5721,7 +5721,7 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
     "rowNum": 70,
@@ -5748,10 +5748,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 160,
+    "rowNum": 161,
     "navio": "NC BREDA",
     "viagem": "032N",
     "joint": "NCS",
@@ -5775,10 +5775,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 138,
+    "rowNum": 140,
     "navio": "LOGIN PANTANAL",
     "viagem": "628S",
     "joint": "FED",
@@ -5802,10 +5802,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 151,
+    "rowNum": 152,
     "navio": "LOGIN PANTANAL",
     "viagem": "629S",
     "joint": "FED",
@@ -5829,10 +5829,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 163,
+    "rowNum": 164,
     "navio": "LOGIN PANTANAL",
     "viagem": "630S",
     "joint": "FED",
@@ -5856,10 +5856,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 178,
+    "rowNum": 179,
     "navio": "SEASPAN EMISSARY",
     "viagem": "702W",
     "joint": "COS",
@@ -5883,10 +5883,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 192,
+    "rowNum": 193,
     "navio": "CMA CGM SANTOS",
     "viagem": "240127",
     "joint": "BCO",
@@ -5910,10 +5910,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 195,
+    "rowNum": 196,
     "navio": "DUSSELDORF EXPRESS",
     "viagem": "705W",
     "joint": "COS",
@@ -5937,10 +5937,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 196,
+    "rowNum": 197,
     "navio": "DANUBE",
     "viagem": "26E",
     "joint": "ZFS",
@@ -5964,10 +5964,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 197,
+    "rowNum": 198,
     "navio": "CMA CGM VERACRUZ",
     "viagem": "310127",
     "joint": "BCO",
@@ -5991,10 +5991,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 199,
+    "rowNum": 200,
     "navio": "MAERSK FREEPORT",
     "viagem": "703N",
     "joint": "TGO",
@@ -6018,10 +6018,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 200,
+    "rowNum": 201,
     "navio": "ALESSIA",
     "viagem": "043N",
     "joint": "BZX",
@@ -6045,10 +6045,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 201,
+    "rowNum": 202,
     "navio": "LORI",
     "viagem": "706W",
     "joint": "COS",
@@ -6072,10 +6072,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 202,
+    "rowNum": 203,
     "navio": "MERCOSUL FORTALEZA",
     "viagem": "060227",
     "joint": "BCO",
@@ -6099,10 +6099,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 204,
+    "rowNum": 205,
     "navio": "MAERSK MONTE AZUL",
     "viagem": "704N",
     "joint": "TGO",
@@ -6126,10 +6126,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 205,
+    "rowNum": 206,
     "navio": "EVER FAIR",
     "viagem": "1728-029W",
     "joint": "SE1",
@@ -6153,10 +6153,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 206,
+    "rowNum": 207,
     "navio": "MAERSK REDWOOD",
     "viagem": "706W",
     "joint": "COS",
@@ -6180,10 +6180,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 207,
+    "rowNum": 208,
     "navio": "MERCOSUL GUARUJA",
     "viagem": "140227",
     "joint": "BCO",
@@ -6207,10 +6207,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 208,
+    "rowNum": 209,
     "navio": "NYK RUMINA",
     "viagem": "080N",
     "joint": "LUX",
@@ -6234,10 +6234,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 209,
+    "rowNum": 210,
     "navio": "MAERSK MONTE ALEGRE",
     "viagem": "705N",
     "joint": "TGO",
@@ -6261,10 +6261,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 210,
+    "rowNum": 211,
     "navio": "MAERSK ACADIA",
     "viagem": "707W",
     "joint": "COS",
@@ -6288,10 +6288,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 211,
+    "rowNum": 212,
     "navio": "XIN WEI HAI",
     "viagem": "175N",
     "joint": "LUX",
@@ -6315,10 +6315,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 212,
+    "rowNum": 213,
     "navio": "NYK DIANA",
     "viagem": "027N",
     "joint": "LUX",
@@ -6342,10 +6342,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 213,
+    "rowNum": 214,
     "navio": "MAERSK FORTALEZA",
     "viagem": "707N",
     "joint": "TGO",
@@ -6369,10 +6369,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 214,
+    "rowNum": 215,
     "navio": "EVER FINE",
     "viagem": "1731-030W",
     "joint": "SE1",
@@ -6396,10 +6396,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 215,
+    "rowNum": 216,
     "navio": "ZIM NORFOLK",
     "viagem": "24W",
     "joint": "ZFS",
@@ -6423,10 +6423,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 125,
+    "rowNum": 126,
     "navio": "PEDRO ALVARES CABRAL",
     "viagem": "649N",
     "joint": "AL1",
@@ -6450,10 +6450,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 132,
+    "rowNum": 133,
     "navio": "WIELAND",
     "viagem": "648N",
     "joint": "TGO",
@@ -6477,10 +6477,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 136,
+    "rowNum": 138,
     "navio": "FERNAO DE MAGALHAES",
     "viagem": "650N",
     "joint": "AL1",
@@ -6504,10 +6504,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 150,
+    "rowNum": 151,
     "navio": "AMERICO VESPUCIO",
     "viagem": "651N",
     "joint": "AL1",
@@ -6531,10 +6531,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 162,
+    "rowNum": 163,
     "navio": "SEBASTIAO CABOTO",
     "viagem": "652N",
     "joint": "AL1",
@@ -6558,10 +6558,10 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
   },
   {
-    "rowNum": 172,
+    "rowNum": 173,
     "navio": "PEDRO ALVARES CABRAL",
     "viagem": "653N",
     "joint": "AL1",
@@ -6585,6 +6585,33 @@
     "remocoes": 0,
     "estado": "ABERTO",
     "tipoItemLineup": 0,
-    "updatedAt": "30/11/2026 05:06"
+    "updatedAt": "30/11/2026 17:45"
+  },
+  {
+    "rowNum": 122,
+    "navio": "BOCHEM HOUSTON",
+    "viagem": "026LAS",
+    "joint": "GEN",
+    "servico": "GENERIC",
+    "servicoCompleto": "GENERIC",
+    "consorcio": "",
+    "operador": "GEN",
+    "berco": "",
+    "aberturaGate": "02/12/26 07:00",
+    "deadline": "03/12/26 22:00",
+    "previsaoChegada": "02/12/26 10:00",
+    "chegada": "",
+    "previsaoAtracacao": "",
+    "atracacao": "",
+    "inicioOperacao": "",
+    "termino": "",
+    "previsaoSaida": "",
+    "saida": "",
+    "cargas": 0,
+    "descargas": 0,
+    "remocoes": 0,
+    "estado": "ABERTO",
+    "tipoItemLineup": 0,
+    "updatedAt": "30/11/2026 17:45"
   }
 ]
