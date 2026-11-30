@@ -1,5 +1,5 @@
 {
-  "updatedAt": "29/11/2026 22:22",
+  "updatedAt": "30/11/2026 05:06",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 9,
   "maneuvers": [
@@ -75,7 +75,7 @@
     {
       "dateTime": "01/12 16:00",
       "name": "CMA CGM SILVER",
-      "draft": 14.9,
+      "draft": 13.8,
       "loa": 335.23,
       "beam": 51.06,
       "maneuver": "E",
