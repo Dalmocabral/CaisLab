@@ -221,7 +221,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONT1",
-    "updatedAt": "04/12/2026 07:01",
+    "updatedAt": "04/12/2026 16:31",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9280627",
     "imageUrl": "/vessels/cma_cgm_puccini.jpg"
   },
@@ -382,7 +382,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "04/12/2026 07:01",
+    "updatedAt": "04/12/2026 16:31",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9448774",
     "imageUrl": "/vessels/cosco_malaysia.jpg"
   },
@@ -498,7 +498,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "HONG KONG, CHINA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "04/12/2026 07:01",
+    "updatedAt": "04/12/2026 16:31",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9945875",
     "imageUrl": "/vessels/cosco_shipping_peru.jpg"
   },
@@ -843,7 +843,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MARSHALL ISLANDS",
     "lastBerth": "TECONT1",
-    "updatedAt": "04/12/2026 07:01",
+    "updatedAt": "04/12/2026 16:31",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1100649"
   },
   {
@@ -950,7 +950,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "BRAZIL",
     "lastBerth": "TECONT1",
-    "updatedAt": "04/12/2026 07:01",
+    "updatedAt": "04/12/2026 16:31",
     "bayCount": 40,
     "bays": 40,
     "rowCount": 10,
@@ -1480,7 +1480,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONT1",
-    "updatedAt": "04/12/2026 07:01",
+    "updatedAt": "04/12/2026 16:31",
     "bayCount": 71,
     "bays": 71,
     "bridgePosition": "between-bays",
