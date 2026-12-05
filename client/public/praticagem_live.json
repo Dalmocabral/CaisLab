@@ -1,7 +1,7 @@
 {
-  "updatedAt": "05/12/2026 09:57",
+  "updatedAt": "05/12/2026 18:36",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 5,
+  "count": 7,
   "maneuvers": [
     {
       "dateTime": "05/12 18:30",
@@ -96,6 +96,29 @@
       "lineupBerth": "PROLONGAM"
     },
     {
+      "dateTime": "09/12 17:30",
+      "name": "KOTA ELOK",
+      "draft": 12.0,
+      "loa": 335.0,
+      "beam": 51.0,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONTPROLONG",
+      "berthingSide": "boreste",
+      "imo": "1081831",
+      "type": "CONTAINER SHIP (FULLY CELLULAR)",
+      "flag": "SINGAPORE",
+      "terminal": "rio",
+      "service": "EXTRA CALL",
+      "serviceFull": "EXTRA CALL",
+      "consorcio": "Chamada Extra / Oportunidade",
+      "voyage": "0002E",
+      "operator": "PIL",
+      "deadline": "08/12/26 17:00",
+      "gateOpening": "05/12/26 13:00",
+      "lineupBerth": ""
+    },
+    {
       "dateTime": "11/12 06:00",
       "name": "COSCO MALAYSIA",
       "draft": 12.6,
@@ -117,6 +140,29 @@
       "deadline": "11/12/26 12:00",
       "gateOpening": "05/12/26 00:00",
       "lineupBerth": "PROLONGAM"
+    },
+    {
+      "dateTime": "22/12 12:00",
+      "name": "CMA CGM OSMIUM",
+      "draft": 14.3,
+      "loa": 335.23,
+      "beam": 51.06,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONTPROLONG",
+      "berthingSide": "boreste",
+      "imo": "9996757",
+      "type": "CONTAINER SHIP (FULLY CELLULAR)",
+      "flag": "MALTA",
+      "terminal": "rio",
+      "service": "SEAS 2",
+      "serviceFull": "SEAS 2 SUL",
+      "consorcio": "CMA CGM / COSCO / Evergreen / PIL / Yang Ming",
+      "voyage": "0BDPVW1MA",
+      "operator": "CMA",
+      "deadline": "18/12/26 17:00",
+      "gateOpening": "12/12/26 00:00",
+      "lineupBerth": ""
     }
   ]
 }
