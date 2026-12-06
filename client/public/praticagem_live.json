@@ -1,31 +1,8 @@
 {
-  "updatedAt": "06/12/2026 01:20",
+  "updatedAt": "06/12/2026 09:39",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 8,
   "maneuvers": [
-    {
-      "dateTime": "05/12 18:30",
-      "name": "SEASPAN EMPIRE",
-      "draft": 10.0,
-      "loa": 294.13,
-      "beam": 32.2,
-      "maneuver": "E",
-      "berthFrom": "",
-      "berthTo": "TECONT1",
-      "berthingSide": "boreste",
-      "imo": "9407160",
-      "type": "CONTAINER SHIP (FULLY CELLULAR)",
-      "flag": "SINGAPORE",
-      "terminal": "rio",
-      "service": "CONOSUR",
-      "serviceFull": "ABAC CONOSUR",
-      "consorcio": "Maersk / Sealand / Hapag-Lloyd",
-      "voyage": "649W",
-      "operator": "HLC",
-      "deadline": "04/12/26 12:00",
-      "gateOpening": "29/11/26 07:00",
-      "lineupBerth": "TECON1.2"
-    },
     {
       "dateTime": "06/12 09:00",
       "name": "CMA CGM PUCCINI",
@@ -47,6 +24,29 @@
       "operator": "CMA",
       "deadline": "04/12/26 12:00",
       "gateOpening": "29/11/26 16:00",
+      "lineupBerth": "TECON1.2"
+    },
+    {
+      "dateTime": "06/12 20:00",
+      "name": "CMA CGM VERACRUZ",
+      "draft": 11.1,
+      "loa": 228.62,
+      "beam": 32.22,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONT1",
+      "berthingSide": "boreste",
+      "imo": "9418377",
+      "type": "CONTAINER SHIP (FULLY CELLULAR)",
+      "flag": "BRAZIL",
+      "terminal": "rio",
+      "service": "BRACO",
+      "serviceFull": "BRACO",
+      "consorcio": "Mercosul (Slot LOG-IN)",
+      "voyage": "BRA150N99",
+      "operator": "MER",
+      "deadline": "05/12/26 11:00",
+      "gateOpening": "30/11/26 06:00",
       "lineupBerth": "TECON1.2"
     },
     {
@@ -96,7 +96,7 @@
       "lineupBerth": "TECON1.1"
     },
     {
-      "dateTime": "08/12 08:00",
+      "dateTime": "08/12 16:30",
       "name": "COSCO SHIPPING PERU",
       "draft": 13.5,
       "loa": 335.9,
