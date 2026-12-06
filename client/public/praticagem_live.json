@@ -1,33 +1,10 @@
 {
-  "updatedAt": "06/12/2026 09:39",
+  "updatedAt": "06/12/2026 18:23",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 8,
+  "count": 7,
   "maneuvers": [
     {
-      "dateTime": "06/12 09:00",
-      "name": "CMA CGM PUCCINI",
-      "draft": 14.5,
-      "loa": 277.0,
-      "beam": 40.0,
-      "maneuver": "E",
-      "berthFrom": "",
-      "berthTo": "TECONT1",
-      "berthingSide": "boreste",
-      "imo": "9280627",
-      "type": "CONTAINER SHIP (FULLY CELLULAR)",
-      "flag": "MALTA",
-      "terminal": "rio",
-      "service": "BRAZEX",
-      "serviceFull": "BRAZEX",
-      "consorcio": "CMA CGM / COSCO (Slot Maersk - ONE)",
-      "voyage": "0GBH1N1MA",
-      "operator": "CMA",
-      "deadline": "04/12/26 12:00",
-      "gateOpening": "29/11/26 16:00",
-      "lineupBerth": "TECON1.2"
-    },
-    {
-      "dateTime": "06/12 20:00",
+      "dateTime": "06/12 23:30",
       "name": "CMA CGM VERACRUZ",
       "draft": 11.1,
       "loa": 228.62,
@@ -139,7 +116,7 @@
       "operator": "PIL",
       "deadline": "08/12/26 17:00",
       "gateOpening": "05/12/26 13:00",
-      "lineupBerth": ""
+      "lineupBerth": "MULTI.2"
     },
     {
       "dateTime": "11/12 06:00",
@@ -185,7 +162,7 @@
       "operator": "CMA",
       "deadline": "18/12/26 17:00",
       "gateOpening": "12/12/26 00:00",
-      "lineupBerth": ""
+      "lineupBerth": "PROLONGAM"
     }
   ]
 }
