@@ -1,12 +1,12 @@
 {
-  "updatedAt": "05/12/2026 18:36",
+  "updatedAt": "06/12/2026 01:20",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 7,
+  "count": 8,
   "maneuvers": [
     {
       "dateTime": "05/12 18:30",
       "name": "SEASPAN EMPIRE",
-      "draft": 11.0,
+      "draft": 10.0,
       "loa": 294.13,
       "beam": 32.2,
       "maneuver": "E",
@@ -24,7 +24,7 @@
       "operator": "HLC",
       "deadline": "04/12/26 12:00",
       "gateOpening": "29/11/26 07:00",
-      "lineupBerth": "PROLONGAM"
+      "lineupBerth": "TECON1.2"
     },
     {
       "dateTime": "06/12 09:00",
@@ -50,7 +50,30 @@
       "lineupBerth": "TECON1.2"
     },
     {
-      "dateTime": "06/12 18:30",
+      "dateTime": "07/12 09:00",
+      "name": "BOCHEM HOUSTON",
+      "draft": 8.9,
+      "loa": 158.98,
+      "beam": 27.0,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONTPROLONG",
+      "berthingSide": "bombordo",
+      "imo": "9955428",
+      "type": "CHEMICAL/PRODUCTS TANKER",
+      "flag": "PORTUGAL (MAR)",
+      "terminal": "rio",
+      "service": "GENERIC",
+      "serviceFull": "GENERIC",
+      "consorcio": "",
+      "voyage": "026LAS",
+      "operator": "GEN",
+      "deadline": "03/12/26 22:00",
+      "gateOpening": "02/12/26 07:00",
+      "lineupBerth": "TECON1.1"
+    },
+    {
+      "dateTime": "07/12 13:00",
       "name": "GARNET",
       "draft": 12.0,
       "loa": 272.0,

@@ -56,6 +56,20 @@
     "imageUrl": "/vessels/bbc_amber.jpg"
   },
   {
+    "name": "BOCHEM HOUSTON",
+    "loa": 158.98,
+    "beam": 27.0,
+    "draft": 8.9,
+    "berthingSide": "bombordo",
+    "imo": "9955428",
+    "type": "CHEMICAL/PRODUCTS TANKER",
+    "flag": "PORTUGAL (MAR)",
+    "lastBerth": "TECONTPROLONG",
+    "updatedAt": "06/12/2026 01:20",
+    "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9955428",
+    "imageUrl": "/vessels/bochem_houston.jpg"
+  },
+  {
     "name": "BOCHEM WALVIS BAY",
     "loa": 145,
     "beam": 24.26,
@@ -221,7 +235,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "05/12/2026 18:36",
+    "updatedAt": "06/12/2026 01:20",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -235,7 +249,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONT1",
-    "updatedAt": "05/12/2026 18:36",
+    "updatedAt": "06/12/2026 01:20",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9280627",
     "imageUrl": "/vessels/cma_cgm_puccini.jpg"
   },
@@ -396,7 +410,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "05/12/2026 18:36",
+    "updatedAt": "06/12/2026 01:20",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9448774",
     "imageUrl": "/vessels/cosco_malaysia.jpg"
   },
@@ -512,7 +526,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "HONG KONG, CHINA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "05/12/2026 18:36",
+    "updatedAt": "06/12/2026 01:20",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9945875",
     "imageUrl": "/vessels/cosco_shipping_peru.jpg"
   },
@@ -857,7 +871,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MARSHALL ISLANDS",
     "lastBerth": "TECONT1",
-    "updatedAt": "05/12/2026 18:36",
+    "updatedAt": "06/12/2026 01:20",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1100649"
   },
   {
@@ -870,7 +884,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "05/12/2026 18:36",
+    "updatedAt": "06/12/2026 01:20",
     "bayCount": 78,
     "bays": 78,
     "rowCount": 20,
@@ -1488,13 +1502,13 @@
     "name": "SEASPAN EMPIRE",
     "loa": 294.13,
     "beam": 32.2,
-    "draft": 11.0,
+    "draft": 10.0,
     "berthingSide": "boreste",
     "imo": "9407160",
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONT1",
-    "updatedAt": "05/12/2026 18:36",
+    "updatedAt": "06/12/2026 01:20",
     "bayCount": 71,
     "bays": 71,
     "bridgePosition": "between-bays",
