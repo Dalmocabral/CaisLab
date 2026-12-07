@@ -1,10 +1,10 @@
 {
-  "updatedAt": "06/12/2026 18:23",
+  "updatedAt": "07/12/2026 01:36",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 7,
   "maneuvers": [
     {
-      "dateTime": "06/12 23:30",
+      "dateTime": "07/12 01:00",
       "name": "CMA CGM VERACRUZ",
       "draft": 11.1,
       "loa": 228.62,
@@ -27,7 +27,7 @@
       "lineupBerth": "TECON1.2"
     },
     {
-      "dateTime": "07/12 09:00",
+      "dateTime": "07/12 08:00",
       "name": "BOCHEM HOUSTON",
       "draft": 8.9,
       "loa": 158.98,
@@ -50,9 +50,9 @@
       "lineupBerth": "TECON1.1"
     },
     {
-      "dateTime": "07/12 13:00",
+      "dateTime": "07/12 17:00",
       "name": "GARNET",
-      "draft": 12.0,
+      "draft": 11.6,
       "loa": 272.0,
       "beam": 42.8,
       "maneuver": "E",
