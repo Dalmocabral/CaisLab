@@ -59,13 +59,13 @@
     "name": "BOCHEM HOUSTON",
     "loa": 158.98,
     "beam": 27.0,
-    "draft": 8.9,
+    "draft": 9.9,
     "berthingSide": "bombordo",
     "imo": "9955428",
     "type": "CHEMICAL/PRODUCTS TANKER",
     "flag": "PORTUGAL (MAR)",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "07/12/2026 01:36",
+    "updatedAt": "07/12/2026 10:44",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9955428",
     "imageUrl": "/vessels/bochem_houston.jpg"
   },
@@ -235,7 +235,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "07/12/2026 01:36",
+    "updatedAt": "07/12/2026 10:44",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -410,7 +410,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "07/12/2026 01:36",
+    "updatedAt": "07/12/2026 10:44",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9448774",
     "imageUrl": "/vessels/cosco_malaysia.jpg"
   },
@@ -526,7 +526,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "HONG KONG, CHINA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "07/12/2026 01:36",
+    "updatedAt": "07/12/2026 10:44",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9945875",
     "imageUrl": "/vessels/cosco_shipping_peru.jpg"
   },
@@ -871,7 +871,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MARSHALL ISLANDS",
     "lastBerth": "TECONT1",
-    "updatedAt": "07/12/2026 01:36",
+    "updatedAt": "07/12/2026 10:44",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1100649"
   },
   {
@@ -884,7 +884,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "07/12/2026 01:36",
+    "updatedAt": "07/12/2026 10:44",
     "bayCount": 78,
     "bays": 78,
     "rowCount": 20,
