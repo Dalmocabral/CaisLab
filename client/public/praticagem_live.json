@@ -1,5 +1,5 @@
 {
-  "updatedAt": "08/12/2026 00:57",
+  "updatedAt": "08/12/2026 12:35",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 4,
   "maneuvers": [
@@ -45,12 +45,12 @@
       "consorcio": "Chamada Extra / Oportunidade",
       "voyage": "0002E",
       "operator": "PIL",
-      "deadline": "08/12/26 17:00",
+      "deadline": "08/12/26 12:00",
       "gateOpening": "05/12/26 13:00",
-      "lineupBerth": "MULTI.2"
+      "lineupBerth": "PROLONGAM"
     },
     {
-      "dateTime": "11/12 06:00",
+      "dateTime": "14/12 05:30",
       "name": "COSCO MALAYSIA",
       "draft": 12.6,
       "loa": 334.0,
