@@ -1,31 +1,8 @@
 {
-  "updatedAt": "09/12/2026 13:55",
+  "updatedAt": "10/12/2026 04:48",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 4,
   "maneuvers": [
-    {
-      "dateTime": "09/12 16:30",
-      "name": "KOTA ELOK",
-      "draft": 12.0,
-      "loa": 335.0,
-      "beam": 51.0,
-      "maneuver": "E",
-      "berthFrom": "",
-      "berthTo": "TECONTPROLONG",
-      "berthingSide": "boreste",
-      "imo": "1081831",
-      "type": "CONTAINER SHIP (FULLY CELLULAR)",
-      "flag": "SINGAPORE",
-      "terminal": "rio",
-      "service": "EXTRA CALL",
-      "serviceFull": "EXTRA CALL",
-      "consorcio": "Chamada Extra / Oportunidade",
-      "voyage": "0002E",
-      "operator": "PIL",
-      "deadline": "08/12/26 12:00",
-      "gateOpening": "05/12/26 13:00",
-      "lineupBerth": "PROLONGAM"
-    },
     {
       "dateTime": "11/12 01:00",
       "name": "FERNAO DE MAGALHAES",
@@ -48,6 +25,29 @@
       "deadline": "10/12/26 12:00",
       "gateOpening": "04/12/26 00:01",
       "lineupBerth": "PROLONGAM"
+    },
+    {
+      "dateTime": "11/12 12:00",
+      "name": "ANDROUSA",
+      "draft": 12.0,
+      "loa": 261.03,
+      "beam": 32.3,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONTPROLONG",
+      "berthingSide": "boreste",
+      "imo": "9431769",
+      "type": "CONTAINER SHIP (FULLY CELLULAR)",
+      "flag": "LIBERIA",
+      "terminal": "rio",
+      "service": "LUX",
+      "serviceFull": "LUX",
+      "consorcio": "COSCO / ONE / OOCL",
+      "voyage": "371N",
+      "operator": "OOC",
+      "deadline": "04/12/26 17:00",
+      "gateOpening": "30/11/26 00:01",
+      "lineupBerth": "TECON1.2"
     },
     {
       "dateTime": "14/12 05:30",
@@ -91,7 +91,7 @@
       "consorcio": "CMA CGM / COSCO / Evergreen / PIL / Yang Ming",
       "voyage": "0BDPVW1MA",
       "operator": "CMA",
-      "deadline": "18/12/26 17:00",
+      "deadline": "21/12/26 12:00",
       "gateOpening": "12/12/26 00:00",
       "lineupBerth": "PROLONGAM"
     }
