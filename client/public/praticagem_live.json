@@ -1,12 +1,12 @@
 {
-  "updatedAt": "10/12/2026 04:48",
+  "updatedAt": "10/12/2026 21:37",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 4,
   "maneuvers": [
     {
-      "dateTime": "11/12 01:00",
+      "dateTime": "10/12 22:00",
       "name": "FERNAO DE MAGALHAES",
-      "draft": 11.5,
+      "draft": 10.0,
       "loa": 227.92,
       "beam": 37.37,
       "maneuver": "E",
