@@ -3,13 +3,13 @@
     "name": "ANDROUSA",
     "loa": 261.03,
     "beam": 32.3,
-    "draft": 12.0,
+    "draft": 12.3,
     "berthingSide": "boreste",
     "imo": "9431769",
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "LIBERIA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "10/12/2026 21:37",
+    "updatedAt": "11/12/2026 11:15",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9431769",
     "imageUrl": "/vessels/androusa.jpg"
   },
@@ -249,7 +249,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "10/12/2026 21:37",
+    "updatedAt": "11/12/2026 11:15",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -424,7 +424,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "10/12/2026 21:37",
+    "updatedAt": "11/12/2026 11:15",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9448774",
     "imageUrl": "/vessels/cosco_malaysia.jpg"
   },
