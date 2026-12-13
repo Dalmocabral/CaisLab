@@ -249,7 +249,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "12/12/2026 21:15",
+    "updatedAt": "13/12/2026 09:21",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -424,7 +424,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "12/12/2026 21:15",
+    "updatedAt": "13/12/2026 09:21",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9448774",
     "imageUrl": "/vessels/cosco_malaysia.jpg"
   },
@@ -912,7 +912,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "12/12/2026 21:15",
+    "updatedAt": "13/12/2026 09:21",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1081843"
   },
   {
@@ -1265,7 +1265,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "BRAZIL",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "12/12/2026 21:15",
+    "updatedAt": "13/12/2026 09:21",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9784661",
     "imageUrl": "/vessels/mercosul_fortaleza.jpg",
     "bridgePosition": "all-aft",
@@ -1451,7 +1451,7 @@
     "imo": "9416991",
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "lastBerth": "TECONT1",
-    "updatedAt": "12/12/2026 21:15",
+    "updatedAt": "13/12/2026 09:21",
     "flag": "SINGAPORE",
     "bayCount": 70,
     "bays": 70,
