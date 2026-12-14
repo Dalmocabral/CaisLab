@@ -249,7 +249,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "13/12/2026 09:21",
+    "updatedAt": "14/12/2026 01:28",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -424,7 +424,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "13/12/2026 09:21",
+    "updatedAt": "14/12/2026 01:28",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9448774",
     "imageUrl": "/vessels/cosco_malaysia.jpg"
   },
@@ -543,6 +543,20 @@
     "updatedAt": "08/12/2026 12:35",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9945875",
     "imageUrl": "/vessels/cosco_shipping_peru.jpg"
+  },
+  {
+    "name": "COSCO SHIPPING URUGUAY",
+    "loa": 335.94,
+    "beam": 51.04,
+    "draft": 12.5,
+    "berthingSide": "boreste",
+    "imo": "9945851",
+    "type": "CONTAINER SHIP (FULLY CELLULAR)",
+    "flag": "HONG KONG, CHINA",
+    "lastBerth": "TECONTPROLONG",
+    "updatedAt": "14/12/2026 01:28",
+    "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9945851",
+    "imageUrl": "/vessels/cosco_shipping_uruguay.jpg"
   },
   {
     "name": "DALIAN EXPRESS",
@@ -912,7 +926,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "13/12/2026 09:21",
+    "updatedAt": "14/12/2026 01:28",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1081843"
   },
   {
@@ -1171,13 +1185,13 @@
     "name": "MAERSK FREEPORT",
     "loa": 254.94,
     "beam": 40,
-    "draft": 12.6,
+    "draft": 13.85,
     "berthingSide": "boreste",
     "imo": "9991202",
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "PANAMA",
     "lastBerth": "TECONT1",
-    "updatedAt": "10/11/2026 23:25",
+    "updatedAt": "14/12/2026 01:28",
     "bridgePosition": "between-bays",
     "bridgeBay": 48,
     "bridgeBayStart": 48,
@@ -1451,7 +1465,7 @@
     "imo": "9416991",
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "lastBerth": "TECONT1",
-    "updatedAt": "13/12/2026 09:21",
+    "updatedAt": "14/12/2026 01:28",
     "flag": "SINGAPORE",
     "bayCount": 70,
     "bays": 70,
