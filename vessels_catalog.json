@@ -1,5 +1,19 @@
 [
   {
+    "name": "AMERICO VESPUCIO",
+    "loa": 227.97,
+    "beam": 37.37,
+    "draft": 10.1,
+    "berthingSide": "boreste",
+    "imo": "9603233",
+    "type": "CONTAINER SHIP (FULLY CELLULAR)",
+    "flag": "BRAZIL",
+    "lastBerth": "TECONT1",
+    "updatedAt": "16/12/2026 06:51",
+    "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9603233",
+    "imageUrl": "/vessels/americo_vespucio.jpg"
+  },
+  {
     "name": "ANDROUSA",
     "loa": 261.03,
     "beam": 32.3,
@@ -249,7 +263,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "15/12/2026 13:33",
+    "updatedAt": "16/12/2026 06:51",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -312,13 +326,13 @@
     "name": "CMA CGM SILVER",
     "loa": 335.23,
     "beam": 51.06,
-    "draft": 12.7,
+    "draft": 9.8,
     "berthingSide": "boreste",
     "imo": "9996769",
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
-    "lastBerth": "TECONTPROLONG",
-    "updatedAt": "15/12/2026 13:33",
+    "lastBerth": "TECONT1",
+    "updatedAt": "16/12/2026 06:51",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996769",
     "imageUrl": "/vessels/cma_cgm_silver.jpg"
   },
@@ -926,7 +940,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "15/12/2026 13:33",
+    "updatedAt": "16/12/2026 06:51",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1081843"
   },
   {
