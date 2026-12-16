@@ -1,31 +1,8 @@
 {
-  "updatedAt": "16/12/2026 06:51",
+  "updatedAt": "16/12/2026 18:31",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 4,
+  "count": 3,
   "maneuvers": [
-    {
-      "dateTime": "16/12 05:00",
-      "name": "CMA CGM SILVER",
-      "draft": 9.8,
-      "loa": 335.23,
-      "beam": 51.06,
-      "maneuver": "E",
-      "berthFrom": "",
-      "berthTo": "TECONT1",
-      "berthingSide": "boreste",
-      "imo": "9996769",
-      "type": "CONTAINER SHIP (FULLY CELLULAR)",
-      "flag": "MALTA",
-      "terminal": "rio",
-      "service": "SEAS 2",
-      "serviceFull": "SEAS 2 NORTE",
-      "consorcio": "CMA CGM / COSCO / Evergreen / PIL / Yang Ming",
-      "voyage": "0BDPOE1MA",
-      "operator": "CMA",
-      "deadline": "16/12/26 09:00",
-      "gateOpening": "14/12/26 03:00",
-      "lineupBerth": "TECON1.1"
-    },
     {
       "dateTime": "18/12 01:00",
       "name": "AMERICO VESPUCIO",

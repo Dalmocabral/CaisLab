@@ -9,7 +9,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "BRAZIL",
     "lastBerth": "TECONT1",
-    "updatedAt": "16/12/2026 06:51",
+    "updatedAt": "16/12/2026 18:31",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9603233",
     "imageUrl": "/vessels/americo_vespucio.jpg"
   },
@@ -263,7 +263,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "16/12/2026 06:51",
+    "updatedAt": "16/12/2026 18:31",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -940,7 +940,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "16/12/2026 06:51",
+    "updatedAt": "16/12/2026 18:31",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1081843"
   },
   {
