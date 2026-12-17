@@ -1,5 +1,5 @@
 {
-  "updatedAt": "17/12/2026 14:44",
+  "updatedAt": "17/12/2026 20:08",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 4,
   "maneuvers": [
@@ -11,7 +11,7 @@
       "beam": 34.89,
       "maneuver": "E",
       "berthFrom": "",
-      "berthTo": "TECONT1",
+      "berthTo": "TECONTPROLONG",
       "berthingSide": "boreste",
       "imo": "9612791",
       "type": "CONTAINER SHIP (FULLY CELLULAR)",
@@ -27,14 +27,14 @@
       "lineupBerth": "TECON1.2"
     },
     {
-      "dateTime": "18/12 01:00",
+      "dateTime": "18/12 03:00",
       "name": "AMERICO VESPUCIO",
-      "draft": 10.1,
+      "draft": 9.9,
       "loa": 227.97,
       "beam": 37.37,
       "maneuver": "E",
       "berthFrom": "",
-      "berthTo": "TECONTPROLONG",
+      "berthTo": "TECONT1",
       "berthingSide": "bombordo",
       "imo": "9603233",
       "type": "CONTAINER SHIP (FULLY CELLULAR)",
