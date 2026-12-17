@@ -8,8 +8,8 @@
     "imo": "9603233",
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "BRAZIL",
-    "lastBerth": "TECONT1",
-    "updatedAt": "16/12/2026 18:31",
+    "lastBerth": "TECONTPROLONG",
+    "updatedAt": "17/12/2026 01:12",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9603233",
     "imageUrl": "/vessels/americo_vespucio.jpg"
   },
@@ -263,7 +263,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "16/12/2026 18:31",
+    "updatedAt": "17/12/2026 01:12",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -940,7 +940,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "16/12/2026 18:31",
+    "updatedAt": "17/12/2026 01:12",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1081843"
   },
   {
@@ -1368,15 +1368,15 @@
   },
   {
     "name": "NC BRAVO",
-    "loa": 224,
+    "loa": 224.0,
     "beam": 34.89,
-    "draft": 11,
+    "draft": 10.0,
     "berthingSide": "boreste",
     "imo": "9612791",
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "BRAZIL",
-    "lastBerth": "TECONTPROLONG",
-    "updatedAt": "10/11/2026 23:25",
+    "lastBerth": "TECONT1",
+    "updatedAt": "17/12/2026 01:12",
     "bayCount": 46,
     "bays": 46,
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9612791",

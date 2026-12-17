@@ -1,8 +1,31 @@
 {
-  "updatedAt": "16/12/2026 18:31",
+  "updatedAt": "17/12/2026 01:12",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 3,
+  "count": 4,
   "maneuvers": [
+    {
+      "dateTime": "17/12 23:00",
+      "name": "NC BRAVO",
+      "draft": 10.0,
+      "loa": 224.0,
+      "beam": 34.89,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONT1",
+      "berthingSide": "boreste",
+      "imo": "9612791",
+      "type": "CONTAINER SHIP (FULLY CELLULAR)",
+      "flag": "BRAZIL",
+      "terminal": "rio",
+      "service": "NORCOAST",
+      "serviceFull": "NORCOAST",
+      "consorcio": "Norcoast",
+      "voyage": "031N",
+      "operator": "NCO",
+      "deadline": "15/12/26 12:00",
+      "gateOpening": "10/12/26 00:01",
+      "lineupBerth": "TECON1.2"
+    },
     {
       "dateTime": "18/12 01:00",
       "name": "AMERICO VESPUCIO",
@@ -11,7 +34,7 @@
       "beam": 37.37,
       "maneuver": "E",
       "berthFrom": "",
-      "berthTo": "TECONT1",
+      "berthTo": "TECONTPROLONG",
       "berthingSide": "boreste",
       "imo": "9603233",
       "type": "CONTAINER SHIP (FULLY CELLULAR)",
@@ -68,8 +91,8 @@
       "consorcio": "CMA CGM / Evergreen / COSCO / PIL",
       "voyage": "0002W",
       "operator": "PIL",
-      "deadline": "22/12/26 12:00",
-      "gateOpening": "17/12/26 03:00",
+      "deadline": "28/12/26 17:00",
+      "gateOpening": "24/12/26 00:01",
       "lineupBerth": "PROLONGAM"
     }
   ]
