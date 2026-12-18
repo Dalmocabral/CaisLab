@@ -1,12 +1,12 @@
 {
-  "updatedAt": "17/12/2026 20:08",
+  "updatedAt": "18/12/2026 01:05",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 4,
+  "count": 5,
   "maneuvers": [
     {
       "dateTime": "17/12 23:00",
       "name": "NC BRAVO",
-      "draft": 10.0,
+      "draft": 10.05,
       "loa": 224.0,
       "beam": 34.89,
       "maneuver": "E",
@@ -48,6 +48,29 @@
       "deadline": "17/12/26 17:00",
       "gateOpening": "12/12/26 00:01",
       "lineupBerth": "PROLONGAM"
+    },
+    {
+      "dateTime": "18/12 22:00",
+      "name": "LOG-IN PANTANAL",
+      "draft": 8.8,
+      "loa": 182.47,
+      "beam": 25.2,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONT1",
+      "berthingSide": "boreste",
+      "imo": "9351799",
+      "type": "CONTAINER SHIP (FULLY CELLULAR)",
+      "flag": "BRAZIL",
+      "terminal": "rio",
+      "service": "FEEDER",
+      "serviceFull": "FEEDER",
+      "consorcio": "Log-In / Maersk / CMA CGM / Mercosul / ZIM",
+      "voyage": "629S",
+      "operator": "LOG",
+      "deadline": "17/12/26 17:00",
+      "gateOpening": "11/12/26 00:01",
+      "lineupBerth": "TECON1.2"
     },
     {
       "dateTime": "22/12 12:00",
