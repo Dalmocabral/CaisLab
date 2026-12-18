@@ -4,12 +4,12 @@
     "loa": 227.97,
     "beam": 37.37,
     "draft": 9.9,
-    "berthingSide": "bombordo",
+    "berthingSide": "boreste",
     "imo": "9603233",
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "BRAZIL",
     "lastBerth": "TECONT1",
-    "updatedAt": "18/12/2026 01:05",
+    "updatedAt": "18/12/2026 07:30",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9603233",
     "imageUrl": "/vessels/americo_vespucio.jpg"
   },
@@ -263,7 +263,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "18/12/2026 01:05",
+    "updatedAt": "18/12/2026 07:30",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -940,7 +940,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "18/12/2026 01:05",
+    "updatedAt": "18/12/2026 07:30",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1081843"
   },
   {
@@ -1047,7 +1047,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "BRAZIL",
     "lastBerth": "TECONT1",
-    "updatedAt": "18/12/2026 01:05",
+    "updatedAt": "18/12/2026 07:30",
     "bayCount": 40,
     "bays": 40,
     "rowCount": 10,
