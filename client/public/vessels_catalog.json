@@ -191,7 +191,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "18/12/2026 20:13",
+    "updatedAt": "19/12/2026 00:57",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9356696",
     "imageUrl": "/vessels/cma_cgm_francoise_sagan.jpg"
   },
@@ -277,7 +277,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "18/12/2026 20:13",
+    "updatedAt": "19/12/2026 00:57",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -582,7 +582,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "HONG KONG, CHINA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "18/12/2026 20:13",
+    "updatedAt": "19/12/2026 00:57",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9731951",
     "imageUrl": "/vessels/cosco_shipping_rhine.jpg"
   },
@@ -968,7 +968,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "18/12/2026 20:13",
+    "updatedAt": "19/12/2026 00:57",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1081843"
   },
   {
@@ -1075,7 +1075,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "BRAZIL",
     "lastBerth": "TECONT1",
-    "updatedAt": "18/12/2026 20:13",
+    "updatedAt": "19/12/2026 00:57",
     "bayCount": 40,
     "bays": 40,
     "rowCount": 10,
@@ -1114,7 +1114,7 @@
     "lastBerth": "TECONT1",
     "imageUrl": "/vessels/lori.jpg",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9631125",
-    "updatedAt": "18/12/2026 20:13",
+    "updatedAt": "19/12/2026 00:57",
     "flag": "LIBERIA",
     "bridgePosition": "between-bays",
     "bridgeBay": 44,
@@ -1846,7 +1846,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "CHINA, PEOPLE'S REPUBLIC OF",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "18/12/2026 20:13",
+    "updatedAt": "19/12/2026 00:57",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9312573",
     "imageUrl": "/vessels/xin_wei_hai.jpg"
   },
