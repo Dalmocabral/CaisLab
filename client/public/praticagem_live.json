@@ -1,31 +1,8 @@
 {
-  "updatedAt": "19/12/2026 00:57",
+  "updatedAt": "19/12/2026 07:12",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 7,
+  "count": 6,
   "maneuvers": [
-    {
-      "dateTime": "19/12 02:00",
-      "name": "LOG-IN PANTANAL",
-      "draft": 8.6,
-      "loa": 182.47,
-      "beam": 25.2,
-      "maneuver": "E",
-      "berthFrom": "",
-      "berthTo": "TECONT1",
-      "berthingSide": "boreste",
-      "imo": "9351799",
-      "type": "CONTAINER SHIP (FULLY CELLULAR)",
-      "flag": "BRAZIL",
-      "terminal": "rio",
-      "service": "FEEDER",
-      "serviceFull": "FEEDER",
-      "consorcio": "Log-In / Maersk / CMA CGM / Mercosul / ZIM",
-      "voyage": "629S",
-      "operator": "LOG",
-      "deadline": "17/12/26 17:00",
-      "gateOpening": "11/12/26 00:01",
-      "lineupBerth": "TECON1.2"
-    },
     {
       "dateTime": "19/12 22:30",
       "name": "XIN WEI HAI",
