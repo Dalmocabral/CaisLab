@@ -1,12 +1,12 @@
 {
-  "updatedAt": "19/12/2026 07:12",
+  "updatedAt": "19/12/2026 13:42",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 6,
   "maneuvers": [
     {
       "dateTime": "19/12 22:30",
       "name": "XIN WEI HAI",
-      "draft": 11.5,
+      "draft": 12.0,
       "loa": 263.23,
       "beam": 32.3,
       "maneuver": "E",
