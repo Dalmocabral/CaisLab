@@ -1,10 +1,10 @@
 {
-  "updatedAt": "19/12/2026 17:58",
+  "updatedAt": "19/12/2026 20:53",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 6,
   "maneuvers": [
     {
-      "dateTime": "19/12 22:30",
+      "dateTime": "19/12 21:30",
       "name": "XIN WEI HAI",
       "draft": 12.0,
       "loa": 263.23,
@@ -24,10 +24,10 @@
       "operator": "COS",
       "deadline": "18/12/26 17:00",
       "gateOpening": "14/12/26 00:01",
-      "lineupBerth": "PROLONGAM"
+      "lineupBerth": "TECON1.1"
     },
     {
-      "dateTime": "20/12 10:00",
+      "dateTime": "20/12 08:00",
       "name": "COSCO SHIPPING RHINE",
       "draft": 13.4,
       "loa": 299.9,
