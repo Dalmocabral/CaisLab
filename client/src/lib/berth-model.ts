@@ -175,6 +175,31 @@ export function bayNumberSequence(value: unknown, vesselName?: string): number[]
     ];
   }
 
+  // No COSCO SHIPPING RHINE: 6 pares de 40' até bay 23, passadiço entre 23 e 25, 9 pares de 40' até bay 59, chaminé entre 59 e 61, 3 pares de 40' até bay 70
+  const isCoscoRhine = typeof vesselName === "string" && vesselName.trim().toUpperCase().includes("COSCO") && vesselName.trim().toUpperCase().includes("RHINE");
+  if (isCoscoRhine) {
+    return [
+      1, 3,
+      5, 7,
+      9, 11,
+      13, 15,
+      17, 19,
+      21, 23,
+      25, 27,
+      29, 31,
+      33, 35,
+      37, 39,
+      41, 43,
+      45, 47,
+      49, 51,
+      53, 55,
+      57, 59,
+      61, 63,
+      65, 67,
+      69, 70,
+    ];
+  }
+
   return seq;
 }
 
@@ -249,7 +274,8 @@ export function resolveVesselSuperstructure(vessel: Partial<Vessel>): VesselSupe
   const isMonteAlegre = upperName.includes("MONTE") && upperName.includes("ALEGRE");
   const isCmaCgmXiamen = upperName.includes("XIAMEN");
   const isDanube = upperName.includes("DANUBE");
-  const hasIslandBridge = !isMaerskAcadia && (isAplNewJersey || isDusseldorf || isGuaruja || isKotaSinga || isCardiff || isZimWilmington || isPatmos || isMonteAlegre || isCmaCgmXiamen || isDanube);
+  const isCoscoRhine = upperName.includes("COSCO") && upperName.includes("RHINE");
+  const hasIslandBridge = !isMaerskAcadia && (isAplNewJersey || isDusseldorf || isGuaruja || isKotaSinga || isCardiff || isZimWilmington || isPatmos || isMonteAlegre || isCmaCgmXiamen || isDanube || isCoscoRhine);
 
   const bridgePos: BridgePositionType = isMaerskAcadia
     ? "all-aft"
@@ -264,6 +290,8 @@ export function resolveVesselSuperstructure(vessel: Partial<Vessel>): VesselSupe
     ? 48
     : isCmaCgmXiamen
     ? 52
+    : isCoscoRhine
+    ? 24
     : isAplNewJersey
     ? 54
     : isDusseldorf
@@ -281,13 +309,15 @@ export function resolveVesselSuperstructure(vessel: Partial<Vessel>): VesselSupe
     : bridgePos === "between-bays"
     ? 34
     : undefined;
-  const sepFunnel = Boolean(vessel.separateFunnel) || isPatmos;
+  const sepFunnel = Boolean(vessel.separateFunnel) || isPatmos || isCoscoRhine;
   const fBay = typeof vessel.funnelBay === "number"
     ? vessel.funnelBay
     : typeof vessel.funnelBayStart === "number"
     ? vessel.funnelBayStart
     : isPatmos
     ? 48
+    : isCoscoRhine
+    ? 60
     : sepFunnel
     ? 54
     : undefined;
@@ -391,6 +421,7 @@ export const KNOWN_VESSEL_TYPES: Record<string, VesselType> = {
   "COSCO SHIPPING BRAZIL": "container",
   "COSCO SHIPPING CHILE": "container",
   "COSCO SHIPPING MEXICO": "container",
+  "COSCO SHIPPING RHINE": "container",
   "EVER FAIR": "container",
   "EVER FAITH": "container",
   "EVER FAME": "container",
@@ -606,6 +637,31 @@ export const KNOWN_VESSEL_DEFAULTS: Record<string, Partial<Vessel>> = {
     funnelBayStart: 64,
     funnelBayEnd: 64,
     vesselType: "container",
+  },
+  "COSCO SHIPPING RHINE": {
+    name: "COSCO SHIPPING RHINE",
+    loa: 299.9,
+    beam: 48.33,
+    draft: 13.4,
+    bayCount: 70,
+    bays: 70,
+    rowCount: 20,
+    rows: 20,
+    tierCount: 5,
+    tiers: 5,
+    bridgePosition: "between-bays",
+    bridgeBay: 24,
+    bridgeBayStart: 24,
+    bridgeBayEnd: 24,
+    separateFunnel: true,
+    funnelBay: 60,
+    funnelBayStart: 60,
+    funnelBayEnd: 60,
+    vesselType: "container",
+    color: "blue",
+    imageUrl: "/vessels/cosco_shipping_rhine.jpg",
+    marineTrafficUrl: "https://www.marinetraffic.com/en/ais/details/ships/imo:9731951",
+    isManualLayout: true,
   },
   "EVER FAIR": {
     name: "EVER FAIR",
@@ -1388,6 +1444,7 @@ export function isManuallyConfiguredVessel(vessel?: {
     "COSCO SHIPPING BRAZIL",
     "COSCO SHIPPING ARGENTINA",
     "COSCO SHIPPING MEXICO",
+    "COSCO SHIPPING RHINE",
     "EVER FIT",
     "EVER FAIR",
     "EVER FAITH",
@@ -1760,6 +1817,7 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
   const isDalianExpress = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("DALIAN") && vessel.name.toUpperCase().includes("EXPRESS");
   const isCmaCgmXiamen = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("XIAMEN");
   const isDanube = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("DANUBE");
+  const isCoscoRhine = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("COSCO") && vessel.name.toUpperCase().includes("RHINE");
   // No 3D do Fortaleza: 10 escotilhas de 40' bem distribuídas (bays 01 a 39) com vão entre bays
   // No DUSSELDORF EXPRESS: 35 bays de 20' (01 a 69), com bay 53 isolada de 20' e passadiço entre 57 e 59
   // No APL NEW JERSEY: bay 01 isolada na proa, 13 pares de 40' até 53, passadiço entre 53 e 55, 4 pares de 40' até bay 68 na popa
@@ -1831,10 +1889,31 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
         53, 55,
         57, 59,
       ]
+    : isCoscoRhine
+    ? [
+        1, 3,
+        5, 7,
+        9, 11,
+        13, 15,
+        17, 19,
+        21, 23,
+        25, 27,
+        29, 31,
+        33, 35,
+        37, 39,
+        41, 43,
+        45, 47,
+        49, 51,
+        53, 55,
+        57, 59,
+        61, 63,
+        65, 67,
+        69, 70,
+      ]
     : isMercosulGuaruja
     ? Array.from({ length: 25 }, (_, index) => index * 2 + 1)
     : bayNumberSequence(vessel.bayCount ?? vessel.bays ?? vessel.maxBayNumber, vessel.name);
-  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube;
+  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube && !isCoscoRhine;
 
   const bowInset = isFortaleza ? Math.min(16, loa * 0.09) : Math.min(23, loa * 0.16);
   const aftHouseW = isFortaleza ? 13.5 : Math.max(12, Math.min(24, loa * 0.065));
@@ -1905,6 +1984,8 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
   const hasDalianBridge = isDalianExpress && idx59 !== -1 && idx61 !== -1;
   const hasXiamenBridge = isCmaCgmXiamen && idx51 !== -1 && idx53 !== -1;
   const hasDanubeBridge = isDanube && idx47 !== -1 && idx49 !== -1;
+  const hasCoscoRhineBridge = isCoscoRhine && idx23 !== -1 && idx25 !== -1;
+  const hasCoscoRhineFunnel = isCoscoRhine && config.separateFunnel && idx59 !== -1 && idx61 !== -1;
 
   const isEverFitClass = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("EVER") && (
     vessel.name.toUpperCase().includes("FIT") ||
@@ -1923,14 +2004,15 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
   const hasEverFitBridge = (isEverFitClass || isCmaCgmClass) && idx27 !== -1 && idx29 !== -1;
   const hasEverFitFunnel = isEverFitClass && config.separateFunnel && idx61 !== -1 && idx63 !== -1;
 
-  const num40ftGaps = isDalianExpress ? 18 : isDusseldorf ? 17 : isAplNewJersey ? 16 : isCmaCgmXiamen ? 17 : isDanube ? 14 : isMercosulGuaruja ? 11 : Math.max(0, Math.floor((bays.length - 1) / 2));
-  const extraSlots = (hasCoscoFunnel ? 1.4 : 0) + (hasEverFitFunnel ? 1.4 : 0) + (hasPatmosFunnel ? 1.4 : 0) + (hasSpecialBridge55_57 ? 2.0 : 0) + (hasEverFitBridge ? 2.0 : 0) + (hasKotaElokBridge ? 2.0 : 0) + (hasFreeportBridge ? 2.0 : 0) + (hasPatmosBridge ? 2.0 : 0) + (hasMonteAlegreBridge ? 2.0 : 0) + (hasDusseldorfBridge ? 2.0 : 0) + (hasAplBridge ? 2.0 : 0) + (hasGuarujaBridge ? 2.0 : 0) + (hasKotaSingaBridge ? 2.0 : 0) + (hasDalianBridge ? 2.0 : 0) + (hasXiamenBridge ? 2.0 : 0) + (hasDanubeBridge ? 2.0 : 0);
+  const num40ftGaps = isDalianExpress ? 18 : isDusseldorf ? 17 : isAplNewJersey ? 16 : isCmaCgmXiamen ? 17 : isCoscoRhine ? 17 : isDanube ? 14 : isMercosulGuaruja ? 11 : Math.max(0, Math.floor((bays.length - 1) / 2));
+  const extraSlots = (hasCoscoFunnel ? 1.4 : 0) + (hasEverFitFunnel ? 1.4 : 0) + (hasPatmosFunnel ? 1.4 : 0) + (hasCoscoRhineFunnel ? 1.4 : 0) + (hasSpecialBridge55_57 ? 2.0 : 0) + (hasEverFitBridge ? 2.0 : 0) + (hasKotaElokBridge ? 2.0 : 0) + (hasFreeportBridge ? 2.0 : 0) + (hasPatmosBridge ? 2.0 : 0) + (hasMonteAlegreBridge ? 2.0 : 0) + (hasDusseldorfBridge ? 2.0 : 0) + (hasAplBridge ? 2.0 : 0) + (hasGuarujaBridge ? 2.0 : 0) + (hasKotaSingaBridge ? 2.0 : 0) + (hasDalianBridge ? 2.0 : 0) + (hasXiamenBridge ? 2.0 : 0) + (hasDanubeBridge ? 2.0 : 0) + (hasCoscoRhineBridge ? 2.0 : 0);
   const rawBayWidth = bayAreaWidth / Math.max(1, bays.length + extraSlots);
   const hatchGap = isFortaleza ? 1.6 : (bays.length > 2 ? Math.max(1.4, Math.min(3.8, rawBayWidth * 0.32)) : 0);
   const totalGapsWidth = num40ftGaps * hatchGap;
   const coscoFunnelSlotW = hasCoscoFunnel ? Math.max(2.4, Math.min(8.0, rawBayWidth * 1.35)) : 0;
   const everFitFunnelSlotW = hasEverFitFunnel ? Math.max(2.4, Math.min(8.0, rawBayWidth * 1.35)) : 0;
   const patmosFunnelSlotW = hasPatmosFunnel ? Math.max(2.4, Math.min(8.0, rawBayWidth * 1.35)) : 0;
+  const coscoRhineFunnelSlotW = hasCoscoRhineFunnel ? Math.max(2.4, Math.min(8.0, rawBayWidth * 1.35)) : 0;
   const nykBridgeSlotW = hasSpecialBridge55_57 ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
   const everFitBridgeSlotW = hasEverFitBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
   const kotaElokBridgeSlotW = hasKotaElokBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
@@ -1944,7 +2026,8 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
   const dalianBridgeSlotW = hasDalianBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
   const xiamenBridgeSlotW = hasXiamenBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
   const danubeBridgeSlotW = hasDanubeBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
-  const availableBayWidth = Math.max(1, bayAreaWidth - totalGapsWidth - coscoFunnelSlotW - everFitFunnelSlotW - patmosFunnelSlotW - nykBridgeSlotW - everFitBridgeSlotW - kotaElokBridgeSlotW - freeportBridgeSlotW - patmosBridgeSlotW - monteAlegreBridgeSlotW - dusseldorfBridgeSlotW - aplBridgeSlotW - guarujaBridgeSlotW - kotaSingaBridgeSlotW - dalianBridgeSlotW - xiamenBridgeSlotW - danubeBridgeSlotW);
+  const coscoRhineBridgeSlotW = hasCoscoRhineBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
+  const availableBayWidth = Math.max(1, bayAreaWidth - totalGapsWidth - coscoFunnelSlotW - everFitFunnelSlotW - patmosFunnelSlotW - coscoRhineFunnelSlotW - nykBridgeSlotW - everFitBridgeSlotW - kotaElokBridgeSlotW - freeportBridgeSlotW - patmosBridgeSlotW - monteAlegreBridgeSlotW - dusseldorfBridgeSlotW - aplBridgeSlotW - guarujaBridgeSlotW - kotaSingaBridgeSlotW - dalianBridgeSlotW - xiamenBridgeSlotW - danubeBridgeSlotW - coscoRhineBridgeSlotW);
   const cellWidth = availableBayWidth / Math.max(1, bays.length);
 
   const bayCellFromStern = (index: number) => {
@@ -2039,13 +2122,19 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
     if (hasDanubeBridge && index >= idx49) {
       xPos -= danubeBridgeSlotW;
     }
+    if (hasCoscoRhineBridge && index >= idx25) {
+      xPos -= coscoRhineBridgeSlotW;
+    }
+    if (hasCoscoRhineFunnel && index >= idx61) {
+      xPos -= coscoRhineFunnelSlotW;
+    }
     return xPos;
   };
 
   const bridgeIndices: number[] = [];
   const funnelIndices: number[] = [];
 
-  if (!isAllAft && bays.length > 0 && !hasSpecialBridge55_57 && !hasEverFitBridge && !hasKotaElokBridge && !hasFreeportBridge && !hasPatmosBridge && !hasMonteAlegreBridge && !hasDusseldorfBridge && !hasAplBridge && !hasGuarujaBridge && !hasKotaSingaBridge && !hasDalianBridge && !hasXiamenBridge && !hasDanubeBridge) {
+  if (!isAllAft && bays.length > 0 && !hasSpecialBridge55_57 && !hasEverFitBridge && !hasKotaElokBridge && !hasFreeportBridge && !hasPatmosBridge && !hasMonteAlegreBridge && !hasDusseldorfBridge && !hasAplBridge && !hasGuarujaBridge && !hasKotaSingaBridge && !hasDalianBridge && !hasXiamenBridge && !hasDanubeBridge && !hasCoscoRhineBridge) {
     const targetBridgeBay = config.bridgeBay ?? config.bridgeBayStart ?? 34;
     const occupiedBridgeBays = getOccupiedBayNumbers(
       targetBridgeBay,
@@ -2080,7 +2169,7 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
       }
     }
 
-    if (config.separateFunnel && !hasCoscoFunnel && !hasEverFitFunnel && !hasPatmosFunnel) {
+    if (config.separateFunnel && !hasCoscoFunnel && !hasEverFitFunnel && !hasPatmosFunnel && !hasCoscoRhineFunnel) {
       const targetFunnelBay = config.funnelBay ?? config.funnelBayStart ?? 54;
       const occupiedFunnelBays = getOccupiedBayNumbers(
         targetFunnelBay,
@@ -2188,6 +2277,11 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
     const leftOf47 = bayCellFromStern(idx47);
     bridgeCenterFromStern = (rightOf49 + leftOf47) / 2;
     bridgeLength = Math.max(10, danubeBridgeSlotW - 0.4);
+  } else if (hasCoscoRhineBridge) {
+    const rightOf25 = bayCellFromStern(idx25) + cellWidth;
+    const leftOf23 = bayCellFromStern(idx23);
+    bridgeCenterFromStern = (rightOf25 + leftOf23) / 2;
+    bridgeLength = Math.max(10, coscoRhineBridgeSlotW - 0.4);
   } else if (bridgeIndices.length > 0) {
     const minX = Math.min(...bridgeIndices.map((idx) => bayCellFromStern(idx)));
     const maxX = Math.max(...bridgeIndices.map((idx) => bayCellFromStern(idx) + cellWidth));
@@ -2216,6 +2310,11 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
     const leftOf47 = bayCellFromStern(idx47);
     funnelCenterFromStern = (rightOf49 + leftOf47) / 2;
     funnelLength = Math.max(5.0, Math.min(patmosFunnelSlotW - 0.5, 7.5));
+  } else if (hasCoscoRhineFunnel) {
+    const rightOf61 = bayCellFromStern(idx61) + cellWidth;
+    const leftOf59 = bayCellFromStern(idx59);
+    funnelCenterFromStern = (rightOf61 + leftOf59) / 2;
+    funnelLength = Math.max(6, coscoRhineFunnelSlotW);
   } else if (config.separateFunnel && funnelIndices.length > 0) {
     const minX = Math.min(...funnelIndices.map((idx) => bayCellFromStern(idx)));
     const maxX = Math.max(...funnelIndices.map((idx) => bayCellFromStern(idx) + cellWidth));
@@ -2605,6 +2704,35 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
       const cellXB = bayCellFromStern(colB);
       hatches.push({
         hatchIndex: 12 + p,
+        colA,
+        colB,
+        bay20A: bays[colA],
+        bay20B: bays[colB],
+        fromSternA: cellXA + cellWidth / 2,
+        fromSternB: cellXB + cellWidth / 2,
+        centerFromStern: (cellXB + cellXA + cellWidth) / 2,
+        length40: (cellXA + cellWidth) - cellXB,
+        length20: cellWidth,
+        isBlockedByBridge: false,
+        isBlockedByFunnel: false,
+        colABlocked: false,
+        colBBlocked: false,
+      });
+    }
+  } else if (isCoscoRhine) {
+    // 18 escotilhas de 40ft:
+    // - Escotilhas 0..5 (bays 01-03 até 21-23) à vante do passadiço
+    // - [ Passadiço entre bays 23 e 25 ]
+    // - Escotilhas 6..14 (bays 25-27 até 57-59) entre passadiço e chaminé
+    // - [ Chaminé entre bays 59 e 61 ]
+    // - Escotilhas 15..17 (bays 61-63, 65-67, 69-70) à ré da chaminé ("ultima bay e 70")
+    for (let p = 0; p < 18; p++) {
+      const colA = 2 * p;
+      const colB = colA + 1;
+      const cellXA = bayCellFromStern(colA);
+      const cellXB = bayCellFromStern(colB);
+      hatches.push({
+        hatchIndex: p,
         colA,
         colB,
         bay20A: bays[colA],
@@ -3409,6 +3537,7 @@ export function normalizeScenario(value: unknown): Scenario | null {
     const knownDefault = KNOWN_VESSEL_DEFAULTS[upperName] ??
       (upperName.includes("VERACRUZ") ? KNOWN_VESSEL_DEFAULTS["CMA CGM VERACRUZ"] :
       isFortaleza ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["MERCOSUL FORTALEZA"]) :
+      (upperName.includes("COSCO") && upperName.includes("RHINE")) ? KNOWN_VESSEL_DEFAULTS["COSCO SHIPPING RHINE"] :
       (upperName.includes("COSCO") && (upperName.includes("CHILE") || upperName.includes("BRAZIL") || upperName.includes("BRASIL") || upperName.includes("ARGENTINA") || upperName.includes("URUGUAY") || upperName.includes("MEXICO"))) ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["COSCO SHIPPING BRAZIL"]) :
       (upperName.includes("EVER") && (upperName.includes("FIT") || upperName.includes("FAR") || upperName.includes("FAME") || upperName.includes("FAIR") || upperName.includes("FAITH") || upperName.includes("FASHION") || upperName.includes("FORTUNE"))) ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["EVER FIT"]) :
       upperName.includes("ACADIA") ? KNOWN_VESSEL_DEFAULTS["MAERSK ACADIA"] :

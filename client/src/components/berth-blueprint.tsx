@@ -138,6 +138,7 @@ function renderContainerDeck(
   const isDalianExpress = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("DALIAN") && vessel.name.toUpperCase().includes("EXPRESS");
   const isCmaCgmXiamen = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("XIAMEN");
   const isDanube = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("DANUBE");
+  const isCoscoRhine = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("COSCO") && vessel.name.toUpperCase().includes("RHINE");
   const bays = isDalianExpress
     ? Array.from({ length: 38 }, (_, index) => index * 2 + 1)
     : isDusseldorf
@@ -202,6 +203,27 @@ function renderContainerDeck(
         53, 55,
         57, 59,
       ]
+    : isCoscoRhine
+    ? [
+        1, 3,
+        5, 7,
+        9, 11,
+        13, 15,
+        17, 19,
+        21, 23,
+        25, 27,
+        29, 31,
+        33, 35,
+        37, 39,
+        41, 43,
+        45, 47,
+        49, 51,
+        53, 55,
+        57, 59,
+        61, 63,
+        65, 67,
+        69, 70,
+      ]
     : isMercosulGuaruja
     ? Array.from({ length: 25 }, (_, index) => index * 2 + 1)
     : bayNumberSequence(vessel.bayCount ?? vessel.bays ?? vessel.maxBayNumber, vessel.name);
@@ -216,7 +238,7 @@ function renderContainerDeck(
   const cellHeight = containerHeight / Math.max(1, activeRowCount);
 
   // Modo 1: Casaria 100% na popa (All-Aft, como CMA CGM Veracruz)
-  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube;
+  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube && !isCoscoRhine;
 
   const aftHouseW = Math.max(12, Math.min(24, vesselWidth * 0.065));
   const aftHouseH = Math.max(14, containerHeight * 0.88);
@@ -290,6 +312,8 @@ function renderContainerDeck(
   const hasDalianBridge = isDalianExpress && idx59 !== -1 && idx61 !== -1;
   const hasXiamenBridge = isCmaCgmXiamen && idx51 !== -1 && idx53 !== -1;
   const hasDanubeBridge = isDanube && idx47 !== -1 && idx49 !== -1;
+  const hasCoscoRhineBridge = isCoscoRhine && idx23 !== -1 && idx25 !== -1;
+  const hasCoscoRhineFunnel = isCoscoRhine && config.separateFunnel && idx59 !== -1 && idx61 !== -1;
 
   const isEverFitClass = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("EVER") && (
     vessel.name.toUpperCase().includes("FIT") ||
@@ -309,14 +333,15 @@ function renderContainerDeck(
   const hasEverFitFunnel = isEverFitClass && config.separateFunnel && idx61 !== -1 && idx63 !== -1;
 
   // Separação visual entre as bays de 40' (cada par de bays de 20' forma uma bay/hatch de 40')
-  const num40ftGaps = isDalianExpress ? 18 : isDusseldorf ? 17 : isAplNewJersey ? 16 : isCmaCgmXiamen ? 17 : isDanube ? 14 : isMercosulGuaruja ? 11 : Math.max(0, Math.floor((bays.length - 1) / 2));
-  const extraSlots = (hasCoscoFunnel ? 1.4 : 0) + (hasEverFitFunnel ? 1.4 : 0) + (hasPatmosFunnel ? 1.4 : 0) + (hasSpecialBridge55_57 ? 2.0 : 0) + (hasEverFitBridge ? 2.0 : 0) + (hasKotaElokBridge ? 2.0 : 0) + (hasFreeportBridge ? 2.0 : 0) + (hasPatmosBridge ? 2.0 : 0) + (hasMonteAlegreBridge ? 2.0 : 0) + (hasDusseldorfBridge ? 2.0 : 0) + (hasAplBridge ? 2.0 : 0) + (hasGuarujaBridge ? 2.0 : 0) + (hasKotaSingaBridge ? 2.0 : 0) + (hasDalianBridge ? 2.0 : 0) + (hasXiamenBridge ? 2.0 : 0) + (hasDanubeBridge ? 2.0 : 0);
+  const num40ftGaps = isDalianExpress ? 18 : isDusseldorf ? 17 : isAplNewJersey ? 16 : isCmaCgmXiamen ? 17 : isCoscoRhine ? 17 : isDanube ? 14 : isMercosulGuaruja ? 11 : Math.max(0, Math.floor((bays.length - 1) / 2));
+  const extraSlots = (hasCoscoFunnel ? 1.4 : 0) + (hasEverFitFunnel ? 1.4 : 0) + (hasPatmosFunnel ? 1.4 : 0) + (hasCoscoRhineFunnel ? 1.4 : 0) + (hasSpecialBridge55_57 ? 2.0 : 0) + (hasEverFitBridge ? 2.0 : 0) + (hasKotaElokBridge ? 2.0 : 0) + (hasFreeportBridge ? 2.0 : 0) + (hasPatmosBridge ? 2.0 : 0) + (hasMonteAlegreBridge ? 2.0 : 0) + (hasDusseldorfBridge ? 2.0 : 0) + (hasAplBridge ? 2.0 : 0) + (hasGuarujaBridge ? 2.0 : 0) + (hasKotaSingaBridge ? 2.0 : 0) + (hasDalianBridge ? 2.0 : 0) + (hasXiamenBridge ? 2.0 : 0) + (hasDanubeBridge ? 2.0 : 0) + (hasCoscoRhineBridge ? 2.0 : 0);
   const rawBayWidth = bayAreaWidth / Math.max(1, bays.length + extraSlots);
   const hatchGap = bays.length > 2 ? Math.max(1.4, Math.min(3.8, rawBayWidth * 0.32)) : 0;
   const totalGapsWidth = num40ftGaps * hatchGap;
   const coscoFunnelSlotW = hasCoscoFunnel ? Math.max(2.4, Math.min(8.0, rawBayWidth * 1.35)) : 0;
   const everFitFunnelSlotW = hasEverFitFunnel ? Math.max(2.4, Math.min(8.0, rawBayWidth * 1.35)) : 0;
   const patmosFunnelSlotW = hasPatmosFunnel ? Math.max(2.4, Math.min(8.0, rawBayWidth * 1.35)) : 0;
+  const coscoRhineFunnelSlotW = hasCoscoRhineFunnel ? Math.max(2.4, Math.min(8.0, rawBayWidth * 1.35)) : 0;
   const nykBridgeSlotW = hasSpecialBridge55_57 ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
   const everFitBridgeSlotW = hasEverFitBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
   const kotaElokBridgeSlotW = hasKotaElokBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
@@ -330,7 +355,8 @@ function renderContainerDeck(
   const dalianBridgeSlotW = hasDalianBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
   const xiamenBridgeSlotW = hasXiamenBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
   const danubeBridgeSlotW = hasDanubeBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
-  const availableBayWidth = Math.max(1, bayAreaWidth - totalGapsWidth - coscoFunnelSlotW - everFitFunnelSlotW - patmosFunnelSlotW - nykBridgeSlotW - everFitBridgeSlotW - kotaElokBridgeSlotW - freeportBridgeSlotW - patmosBridgeSlotW - monteAlegreBridgeSlotW - dusseldorfBridgeSlotW - aplBridgeSlotW - guarujaBridgeSlotW - kotaSingaBridgeSlotW - dalianBridgeSlotW - xiamenBridgeSlotW - danubeBridgeSlotW);
+  const coscoRhineBridgeSlotW = hasCoscoRhineBridge ? Math.max(10.0, Math.min(16.0, rawBayWidth * 2.0)) : 0;
+  const availableBayWidth = Math.max(1, bayAreaWidth - totalGapsWidth - coscoFunnelSlotW - everFitFunnelSlotW - patmosFunnelSlotW - coscoRhineFunnelSlotW - nykBridgeSlotW - everFitBridgeSlotW - kotaElokBridgeSlotW - freeportBridgeSlotW - patmosBridgeSlotW - monteAlegreBridgeSlotW - dusseldorfBridgeSlotW - aplBridgeSlotW - guarujaBridgeSlotW - kotaSingaBridgeSlotW - dalianBridgeSlotW - xiamenBridgeSlotW - danubeBridgeSlotW - coscoRhineBridgeSlotW);
   const cellWidth = availableBayWidth / Math.max(1, bays.length);
   const labelSize = bays.length ? Math.max(2.6, Math.min(5.4, cellWidth * 0.54)) : 3.4;
   const rowLabelSize = Math.max(2.0, Math.min(labelSize, cellHeight * 0.72));
@@ -429,6 +455,12 @@ function renderContainerDeck(
     if (hasDanubeBridge && index >= idx49) {
       xPos -= danubeBridgeSlotW;
     }
+    if (hasCoscoRhineBridge && index >= idx25) {
+      xPos -= coscoRhineBridgeSlotW;
+    }
+    if (hasCoscoRhineFunnel && index >= idx61) {
+      xPos -= coscoRhineFunnelSlotW;
+    }
     return xPos;
   };
 
@@ -436,7 +468,7 @@ function renderContainerDeck(
   const bridgeIndices: number[] = [];
   const funnelIndices: number[] = [];
 
-  if (!isAllAft && bays.length > 0 && !hasSpecialBridge55_57 && !hasEverFitBridge && !hasKotaElokBridge && !hasFreeportBridge && !hasPatmosBridge && !hasMonteAlegreBridge && !hasDusseldorfBridge && !hasAplBridge && !hasGuarujaBridge && !hasKotaSingaBridge && !hasDalianBridge && !hasXiamenBridge && !hasDanubeBridge) {
+  if (!isAllAft && bays.length > 0 && !hasSpecialBridge55_57 && !hasEverFitBridge && !hasKotaElokBridge && !hasFreeportBridge && !hasPatmosBridge && !hasMonteAlegreBridge && !hasDusseldorfBridge && !hasAplBridge && !hasGuarujaBridge && !hasKotaSingaBridge && !hasDalianBridge && !hasXiamenBridge && !hasDanubeBridge && !hasCoscoRhineBridge) {
     const targetBridgeBay = config.bridgeBay ?? config.bridgeBayStart ?? 34;
     const occupiedBridgeBays = getOccupiedBayNumbers(
       targetBridgeBay,
@@ -472,7 +504,7 @@ function renderContainerDeck(
       }
     }
 
-    if (config.separateFunnel && !hasCoscoFunnel && !hasEverFitFunnel && !hasPatmosFunnel) {
+    if (config.separateFunnel && !hasCoscoFunnel && !hasEverFitFunnel && !hasPatmosFunnel && !hasCoscoRhineFunnel) {
       const targetFunnelBay = config.funnelBay ?? config.funnelBayStart ?? 54;
       const occupiedFunnelBays = getOccupiedBayNumbers(
         targetFunnelBay,
@@ -547,7 +579,8 @@ function renderContainerDeck(
               );
               const is78CenteredCell = isCoscoClass || isCmaCgmIronCell;
               const is50CenteredCell = isVeracruzCell || isKotaSingaCell;
-              const displayBay = is78CenteredCell && bay === 77 ? 78 : (is50CenteredCell && bay === 49 ? 50 : bay);
+              const is70CenteredCell = isCmaCgmXiamen || isCoscoRhine;
+              const displayBay = is78CenteredCell && bay === 77 ? 78 : (is50CenteredCell && bay === 49 ? 50 : (is70CenteredCell && bay === 69 ? 70 : bay));
               return (
                   <rect
                     key={`bay-cell-${bay}-${rowLabel}`}
@@ -658,10 +691,10 @@ function renderContainerDeck(
               }
             }
 
-            // No navio CMA CGM XIAMEN, remove a bay 69 e deixa a 70 centralizada na última escotilha de 40' ("ultima bay 70")
-            if (isCmaCgmXiamen && bay === 69) return null;
+            // No navio CMA CGM XIAMEN e COSCO SHIPPING RHINE, remove a bay 69 e deixa a 70 centralizada na última escotilha de 40' ("ultima bay 70")
+            if ((isCmaCgmXiamen || isCoscoRhine) && bay === 69) return null;
 
-            if (isCmaCgmXiamen && bay === 70) {
+            if ((isCmaCgmXiamen || isCoscoRhine) && bay === 70) {
               const idx69 = bays.indexOf(69);
               if (idx69 !== -1) {
                 const cellX69 = bayCellX(idx69);
@@ -1005,6 +1038,80 @@ function renderContainerDeck(
                   stroke={color.stroke}
                   strokeWidth="1.6"
                   strokeLinecap="round"
+                />
+              </>
+            );
+          })()}
+        </g>
+      )}
+
+      {/* 2c-3. Passadiço Específico do COSCO SHIPPING RHINE (entre as bays 23 e 25: 27 25 [passadiço] 23 21) */}
+      {!isAllAft && hasCoscoRhineBridge && (
+        <g className="superstructure-bridge-island-cosco-rhine">
+          {(() => {
+            const rightOf25 = bayCellX(idx25) + cellWidth;
+            const leftOf23 = bayCellX(idx23);
+            const slotW = Math.max(8.0, coscoRhineBridgeSlotW - 0.4);
+            const slotX = (rightOf25 + leftOf23 - slotW) / 2;
+            return (
+              <>
+                <title>Passadiço (entre Bay 23 e Bay 25)</title>
+                <rect
+                  x={slotX}
+                  y={y + 2.5}
+                  width={slotW}
+                  height={vesselHeight - 5}
+                  rx="1.8"
+                  fill={color.fill}
+                  stroke={color.stroke}
+                  strokeWidth="1.2"
+                />
+                {/* Asas do passadiço */}
+                <line
+                  x1={slotX + slotW * 0.55}
+                  y1={y + 0.8}
+                  x2={slotX + slotW * 0.55}
+                  y2={y + vesselHeight - 0.8}
+                  stroke={color.stroke}
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </>
+            );
+          })()}
+        </g>
+      )}
+
+      {/* 3b-2. Chaminé Separada Específica do COSCO SHIPPING RHINE (entre as bays 59 e 61: 63 61 [chaminé] 59 57) */}
+      {!isAllAft && hasCoscoRhineFunnel && (
+        <g className="superstructure-funnel-island-cosco-rhine">
+          {(() => {
+            const rightOf61 = bayCellX(idx61) + cellWidth;
+            const leftOf59 = bayCellX(idx59);
+            const slotW = Math.max(1.6, coscoRhineFunnelSlotW - 0.35);
+            const slotX = (rightOf61 + leftOf59 - slotW) / 2;
+            const centerFunnelX = slotX + slotW / 2;
+            return (
+              <>
+                <title>Chaminé (entre Bay 59 e Bay 61)</title>
+                <rect
+                  x={slotX}
+                  y={y + 3.2}
+                  width={slotW}
+                  height={vesselHeight - 6.4}
+                  rx="1.6"
+                  fill="#334155"
+                  stroke="#0f172a"
+                  strokeWidth="1.1"
+                />
+                <ellipse
+                  cx={centerFunnelX}
+                  cy={y + vesselHeight / 2}
+                  rx={Math.max(1.8, Math.min(3.6, slotW * 0.36))}
+                  ry={Math.max(1.8, Math.min(3.4, vesselHeight * 0.15))}
+                  fill="#0f172a"
+                  stroke="#ffffff"
+                  strokeWidth="0.5"
                 />
               </>
             );
