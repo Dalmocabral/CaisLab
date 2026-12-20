@@ -1,5 +1,5 @@
 {
-  "updatedAt": "19/12/2026 20:53",
+  "updatedAt": "20/12/2026 00:17",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 6,
   "maneuvers": [
@@ -12,7 +12,7 @@
       "maneuver": "E",
       "berthFrom": "",
       "berthTo": "TECONT1",
-      "berthingSide": "boreste",
+      "berthingSide": "bombordo",
       "imo": "9312573",
       "type": "CONTAINER SHIP (FULLY CELLULAR)",
       "flag": "CHINA, PEOPLE'S REPUBLIC OF",
