@@ -1,12 +1,12 @@
 {
-  "updatedAt": "21/12/2026 03:06",
+  "updatedAt": "21/12/2026 11:21",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 4,
   "maneuvers": [
     {
-      "dateTime": "21/12 09:00",
+      "dateTime": "21/12 08:00",
       "name": "CMA CGM FRANCOISE SAGAN",
-      "draft": 14.4,
+      "draft": 14.5,
       "loa": 304.06,
       "beam": 40.0,
       "maneuver": "E",
