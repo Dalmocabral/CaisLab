@@ -191,7 +191,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "21/12/2026 02:16",
+    "updatedAt": "21/12/2026 03:06",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9356696",
     "imageUrl": "/vessels/cma_cgm_francoise_sagan.jpg"
   },
@@ -277,7 +277,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "21/12/2026 02:16",
+    "updatedAt": "21/12/2026 03:06",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -985,7 +985,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "21/12/2026 02:16",
+    "updatedAt": "21/12/2026 03:06",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1081843"
   },
   {
@@ -1303,7 +1303,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONT1",
-    "updatedAt": "21/12/2026 02:16",
+    "updatedAt": "21/12/2026 03:06",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9348053",
     "imageUrl": "/vessels/maersk_monte_azul.jpg"
   },
