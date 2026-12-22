@@ -139,6 +139,7 @@ function renderContainerDeck(
   const isCmaCgmXiamen = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("XIAMEN");
   const isDanube = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("DANUBE");
   const isCoscoRhine = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("COSCO") && vessel.name.toUpperCase().includes("RHINE");
+  const isFrancoiseSagan = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("FRANCOISE") && vessel.name.toUpperCase().includes("SAGAN");
   const bays = isDalianExpress
     ? Array.from({ length: 38 }, (_, index) => index * 2 + 1)
     : isDusseldorf
@@ -224,6 +225,27 @@ function renderContainerDeck(
         65, 67,
         69, 70,
       ]
+    : isFrancoiseSagan
+    ? [
+        1, 3,
+        5, 7,
+        9, 11,
+        13, 15,
+        17, 19,
+        21, 23,
+        25, 27,
+        29, 31,
+        33, 35,
+        37, 39,
+        41, 43,
+        45, 47,
+        49, 51,
+        53, 55,
+        57, 59,
+        61, 63,
+        65, 67,
+        69, 70,
+      ]
     : isMercosulGuaruja
     ? Array.from({ length: 25 }, (_, index) => index * 2 + 1)
     : bayNumberSequence(vessel.bayCount ?? vessel.bays ?? vessel.maxBayNumber, vessel.name);
@@ -238,7 +260,7 @@ function renderContainerDeck(
   const cellHeight = containerHeight / Math.max(1, activeRowCount);
 
   // Modo 1: Casaria 100% na popa (All-Aft, como CMA CGM Veracruz)
-  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube && !isCoscoRhine;
+  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube && !isCoscoRhine && !isFrancoiseSagan;
 
   const aftHouseW = Math.max(12, Math.min(24, vesselWidth * 0.065));
   const aftHouseH = Math.max(14, containerHeight * 0.88);
@@ -298,7 +320,7 @@ function renderContainerDeck(
   const idx57 = bays.indexOf(57);
   const idx59 = bays.indexOf(59);
   const idx61 = bays.indexOf(61);
-  const hasSpecialBridge55_57 = (isNykRumina || isSeaspanEmpire || isZimWilmington) && idx55 !== -1 && idx57 !== -1;
+  const hasSpecialBridge55_57 = (isNykRumina || isSeaspanEmpire || isZimWilmington || isFrancoiseSagan) && idx55 !== -1 && idx57 !== -1;
   const hasKotaElokBridge = isKotaElok && idx23 !== -1 && idx25 !== -1;
   const hasFreeportBridge = isMaerskFreeport && idx47 !== -1 && idx49 !== -1;
   const hasPatmosBridge = isPatmosExpress && idx19 !== -1 && idx21 !== -1;
@@ -579,7 +601,7 @@ function renderContainerDeck(
               );
               const is78CenteredCell = isCoscoClass || isCmaCgmIronCell;
               const is50CenteredCell = isVeracruzCell || isKotaSingaCell;
-              const is70CenteredCell = isCmaCgmXiamen || isCoscoRhine;
+              const is70CenteredCell = isCmaCgmXiamen || isCoscoRhine || isFrancoiseSagan;
               const displayBay = is78CenteredCell && bay === 77 ? 78 : (is50CenteredCell && bay === 49 ? 50 : (is70CenteredCell && bay === 69 ? 70 : bay));
               return (
                   <rect
@@ -669,10 +691,10 @@ function renderContainerDeck(
               }
             }
 
-            // No navio NYK Rumina, remove a bay 69 e deixa a 70 centralizada entre a divisão dos contêineres de 20'
-            if (isNykRumina && bay === 69) return null;
+            // No navio NYK Rumina e CMA CGM FRANCOISE SAGAN, remove a bay 69 e deixa a 70 centralizada entre a divisão dos contêineres de 20'
+            if ((isNykRumina || isFrancoiseSagan) && bay === 69) return null;
 
-            if (isNykRumina && bay === 70) {
+            if ((isNykRumina || isFrancoiseSagan) && bay === 70) {
               const idx69 = bays.indexOf(69);
               if (idx69 !== -1) {
                 const cellX69 = bayCellX(idx69);

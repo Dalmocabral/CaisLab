@@ -200,6 +200,31 @@ export function bayNumberSequence(value: unknown, vesselName?: string): number[]
     ];
   }
 
+  // No CMA CGM FRANCOISE SAGAN: 14 pares de 40' até bay 55, passadiço entre 55 e 57, 4 pares de 40' até bay 70 ("ultima bay 70 | 59 57 passadisso 55 53")
+  const isFrancoiseSagan = typeof vesselName === "string" && vesselName.trim().toUpperCase().includes("FRANCOISE") && vesselName.trim().toUpperCase().includes("SAGAN");
+  if (isFrancoiseSagan) {
+    return [
+      1, 3,
+      5, 7,
+      9, 11,
+      13, 15,
+      17, 19,
+      21, 23,
+      25, 27,
+      29, 31,
+      33, 35,
+      37, 39,
+      41, 43,
+      45, 47,
+      49, 51,
+      53, 55,
+      57, 59,
+      61, 63,
+      65, 67,
+      69, 70,
+    ];
+  }
+
   return seq;
 }
 
@@ -275,7 +300,8 @@ export function resolveVesselSuperstructure(vessel: Partial<Vessel>): VesselSupe
   const isCmaCgmXiamen = upperName.includes("XIAMEN");
   const isDanube = upperName.includes("DANUBE");
   const isCoscoRhine = upperName.includes("COSCO") && upperName.includes("RHINE");
-  const hasIslandBridge = !isMaerskAcadia && (isAplNewJersey || isDusseldorf || isGuaruja || isKotaSinga || isCardiff || isZimWilmington || isPatmos || isMonteAlegre || isCmaCgmXiamen || isDanube || isCoscoRhine);
+  const isFrancoiseSagan = upperName.includes("FRANCOISE") && upperName.includes("SAGAN");
+  const hasIslandBridge = !isMaerskAcadia && (isAplNewJersey || isDusseldorf || isGuaruja || isKotaSinga || isCardiff || isZimWilmington || isPatmos || isMonteAlegre || isCmaCgmXiamen || isDanube || isCoscoRhine || isFrancoiseSagan);
 
   const bridgePos: BridgePositionType = isMaerskAcadia
     ? "all-aft"
@@ -292,6 +318,8 @@ export function resolveVesselSuperstructure(vessel: Partial<Vessel>): VesselSupe
     ? 52
     : isCoscoRhine
     ? 24
+    : isFrancoiseSagan
+    ? 56
     : isAplNewJersey
     ? 54
     : isDusseldorf
@@ -410,6 +438,7 @@ export const KNOWN_VESSEL_TYPES: Record<string, VesselType> = {
   "MAERSK MONTE ALEGRE": "container",
   "MONTE ALEGRE": "container",
   "CMA CGM COBALT": "container",
+  "CMA CGM FRANCOISE SAGAN": "container",
   "CMA CGM IRON": "container",
   "CMA CGM KRYPTON": "container",
   "CMA CGM THORIUM": "container",
@@ -933,6 +962,28 @@ export const KNOWN_VESSEL_DEFAULTS: Record<string, Partial<Vessel>> = {
     marineTrafficUrl: "https://www.marinetraffic.com/en/ais/details/ships/imo:9400069",
     isManualLayout: true,
   },
+  "CMA CGM FRANCOISE SAGAN": {
+    name: "CMA CGM FRANCOISE SAGAN",
+    loa: 304.06,
+    beam: 40.0,
+    draft: 14.4,
+    bayCount: 70,
+    bays: 70,
+    rowCount: 16,
+    rows: 16,
+    tierCount: 6,
+    tiers: 6,
+    bridgePosition: "between-bays",
+    bridgeBay: 56,
+    bridgeBayStart: 56,
+    bridgeBayEnd: 56,
+    separateFunnel: false,
+    vesselType: "container",
+    color: "blue",
+    imageUrl: "/vessels/cma_cgm_francoise_sagan.jpg",
+    marineTrafficUrl: "https://www.marinetraffic.com/en/ais/details/ships/imo:9356696",
+    isManualLayout: true,
+  },
   "DANUBE": {
     name: "DANUBE",
     loa: 255.0,
@@ -1429,6 +1480,7 @@ export function isManuallyConfiguredVessel(vessel?: {
     "CMA CGM THORIUM",
     "CARDIFF",
     "CMA CGM COBALT",
+    "CMA CGM FRANCOISE SAGAN",
     "CMA CGM IRON",
     "KOTA ELOK",
     "LORI",
@@ -1818,6 +1870,7 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
   const isCmaCgmXiamen = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("XIAMEN");
   const isDanube = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("DANUBE");
   const isCoscoRhine = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("COSCO") && vessel.name.toUpperCase().includes("RHINE");
+  const isFrancoiseSagan = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("FRANCOISE") && vessel.name.toUpperCase().includes("SAGAN");
   // No 3D do Fortaleza: 10 escotilhas de 40' bem distribuídas (bays 01 a 39) com vão entre bays
   // No DUSSELDORF EXPRESS: 35 bays de 20' (01 a 69), com bay 53 isolada de 20' e passadiço entre 57 e 59
   // No APL NEW JERSEY: bay 01 isolada na proa, 13 pares de 40' até 53, passadiço entre 53 e 55, 4 pares de 40' até bay 68 na popa
@@ -1910,10 +1963,31 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
         65, 67,
         69, 70,
       ]
+    : isFrancoiseSagan
+    ? [
+        1, 3,
+        5, 7,
+        9, 11,
+        13, 15,
+        17, 19,
+        21, 23,
+        25, 27,
+        29, 31,
+        33, 35,
+        37, 39,
+        41, 43,
+        45, 47,
+        49, 51,
+        53, 55,
+        57, 59,
+        61, 63,
+        65, 67,
+        69, 70,
+      ]
     : isMercosulGuaruja
     ? Array.from({ length: 25 }, (_, index) => index * 2 + 1)
     : bayNumberSequence(vessel.bayCount ?? vessel.bays ?? vessel.maxBayNumber, vessel.name);
-  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube && !isCoscoRhine;
+  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube && !isCoscoRhine && !isFrancoiseSagan;
 
   const bowInset = isFortaleza ? Math.min(16, loa * 0.09) : Math.min(23, loa * 0.16);
   const aftHouseW = isFortaleza ? 13.5 : Math.max(12, Math.min(24, loa * 0.065));
@@ -1970,7 +2044,7 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
   const idx57 = bays.indexOf(57);
   const idx59 = bays.indexOf(59);
   const idx61 = bays.indexOf(61);
-  const hasSpecialBridge55_57 = (isNykRumina || isSeaspanEmpire || isZimWilmington) && idx55 !== -1 && idx57 !== -1;
+  const hasSpecialBridge55_57 = (isNykRumina || isSeaspanEmpire || isZimWilmington || isFrancoiseSagan) && idx55 !== -1 && idx57 !== -1;
   const hasKotaElokBridge = isKotaElok && idx23 !== -1 && idx25 !== -1;
   const hasFreeportBridge = isMaerskFreeport && idx47 !== -1 && idx49 !== -1;
   const hasPatmosBridge = isPatmosExpress && idx19 !== -1 && idx21 !== -1;
@@ -3542,6 +3616,7 @@ export function normalizeScenario(value: unknown): Scenario | null {
       (upperName.includes("EVER") && (upperName.includes("FIT") || upperName.includes("FAR") || upperName.includes("FAME") || upperName.includes("FAIR") || upperName.includes("FAITH") || upperName.includes("FASHION") || upperName.includes("FORTUNE"))) ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["EVER FIT"]) :
       upperName.includes("ACADIA") ? KNOWN_VESSEL_DEFAULTS["MAERSK ACADIA"] :
       upperName.includes("XIAMEN") ? KNOWN_VESSEL_DEFAULTS["CMA CGM XIAMEN"] :
+      (upperName.includes("FRANCOISE") && upperName.includes("SAGAN")) ? KNOWN_VESSEL_DEFAULTS["CMA CGM FRANCOISE SAGAN"] :
       upperName.includes("DANUBE") ? KNOWN_VESSEL_DEFAULTS["DANUBE"] :
       upperName.includes("PANTANAL") ? KNOWN_VESSEL_DEFAULTS["LOG-IN PANTANAL"] :
       upperName.includes("BRISA") ? KNOWN_VESSEL_DEFAULTS["NC BRISA"] :
