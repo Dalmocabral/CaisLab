@@ -291,7 +291,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "MALTA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "22/12/2026 02:27",
+    "updatedAt": "22/12/2026 02:56",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9996757",
     "imageUrl": "/vessels/cma_cgm_osmium.jpg"
   },
@@ -582,7 +582,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "HONG KONG, CHINA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "22/12/2026 02:27",
+    "updatedAt": "22/12/2026 02:56",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9945875",
     "imageUrl": "/vessels/cosco_shipping_peru.jpg"
   },
@@ -828,7 +828,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "LIBERIA",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "22/12/2026 02:27",
+    "updatedAt": "22/12/2026 02:56",
     "bayCount": 76,
     "bays": 76,
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9850862",
@@ -999,7 +999,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONTPROLONG",
-    "updatedAt": "22/12/2026 02:27",
+    "updatedAt": "22/12/2026 02:56",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:1081843"
   },
   {
@@ -1317,7 +1317,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "SINGAPORE",
     "lastBerth": "TECONT1",
-    "updatedAt": "22/12/2026 02:27",
+    "updatedAt": "22/12/2026 02:56",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9348053",
     "imageUrl": "/vessels/maersk_monte_azul.jpg",
     "vesselType": "container"
@@ -1676,7 +1676,7 @@
     "type": "CONTAINER SHIP (FULLY CELLULAR)",
     "flag": "BRAZIL",
     "lastBerth": "TECONT1",
-    "updatedAt": "22/12/2026 02:27",
+    "updatedAt": "22/12/2026 02:56",
     "marineTrafficUrl": "https://www.marinetraffic.com/en/ais/details/ships/imo:9602875",
     "imageUrl": "/vessels/sebastiao_caboto.jpg"
   },
