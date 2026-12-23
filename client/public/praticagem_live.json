@@ -1,10 +1,10 @@
 {
-  "updatedAt": "22/12/2026 18:29",
+  "updatedAt": "23/12/2026 00:03",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 6,
+  "count": 7,
   "maneuvers": [
     {
-      "dateTime": "23/12 16:30",
+      "dateTime": "23/12 16:00",
       "name": "COSCO SHIPPING PERU",
       "draft": 12.3,
       "loa": 335.9,
@@ -50,6 +50,29 @@
       "lineupBerth": "TECON1.1"
     },
     {
+      "dateTime": "24/12 18:00",
+      "name": "MERCOSUL GUARUJA",
+      "draft": 10.6,
+      "loa": 228.15,
+      "beam": 32.2,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONTPROLONG",
+      "berthingSide": "boreste",
+      "imo": "9539494",
+      "type": "CONTAINER SHIP (FULLY CELLULAR)",
+      "flag": "BRAZIL",
+      "terminal": "rio",
+      "service": "BRACO",
+      "serviceFull": "BRACO",
+      "consorcio": "Mercosul (Slot LOG-IN)",
+      "voyage": "201226",
+      "operator": "MER",
+      "deadline": "18/12/26 12:00",
+      "gateOpening": "14/12/26 06:00",
+      "lineupBerth": ""
+    },
+    {
       "dateTime": "26/12 10:00",
       "name": "COSCO SHIPPING CHILE",
       "draft": 14.5,
@@ -64,12 +87,12 @@
       "flag": "HONG KONG, CHINA",
       "terminal": "rio",
       "service": "SEAS 2",
-      "serviceFull": "SEAS 2 NORTE",
+      "serviceFull": "SEAS 2 SUL",
       "consorcio": "CMA CGM / COSCO / Evergreen / PIL / Yang Ming",
-      "voyage": "009E",
+      "voyage": "009W",
       "operator": "COS",
-      "deadline": "01/01/27 12:00",
-      "gateOpening": "29/12/26 03:00",
+      "deadline": "23/12/26 17:00",
+      "gateOpening": "19/12/26 00:01",
       "lineupBerth": ""
     },
     {
