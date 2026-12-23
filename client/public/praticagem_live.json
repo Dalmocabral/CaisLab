@@ -1,10 +1,10 @@
 {
-  "updatedAt": "23/12/2026 08:00",
+  "updatedAt": "23/12/2026 16:56",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 7,
   "maneuvers": [
     {
-      "dateTime": "23/12 16:00",
+      "dateTime": "23/12 15:00",
       "name": "COSCO SHIPPING PERU",
       "draft": 12.3,
       "loa": 335.9,
@@ -93,7 +93,7 @@
       "operator": "COS",
       "deadline": "23/12/26 17:00",
       "gateOpening": "19/12/26 00:01",
-      "lineupBerth": ""
+      "lineupBerth": "TECON1.2"
     },
     {
       "dateTime": "30/12 05:30",
@@ -139,7 +139,7 @@
       "operator": "COS",
       "deadline": "04/01/27 12:00",
       "gateOpening": "29/12/26 03:00",
-      "lineupBerth": ""
+      "lineupBerth": "TECON1.2"
     },
     {
       "dateTime": "08/01 07:00",
