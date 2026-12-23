@@ -1,31 +1,8 @@
 {
-  "updatedAt": "23/12/2026 16:56",
+  "updatedAt": "23/12/2026 22:24",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 7,
   "maneuvers": [
-    {
-      "dateTime": "23/12 15:00",
-      "name": "COSCO SHIPPING PERU",
-      "draft": 12.3,
-      "loa": 335.9,
-      "beam": 51.0,
-      "maneuver": "E",
-      "berthFrom": "",
-      "berthTo": "TECONTPROLONG",
-      "berthingSide": "boreste",
-      "imo": "9945875",
-      "type": "CONTAINER SHIP (FULLY CELLULAR)",
-      "flag": "HONG KONG, CHINA",
-      "terminal": "rio",
-      "service": "SEAS 2",
-      "serviceFull": "SEAS 2 NORTE",
-      "consorcio": "CMA CGM / COSCO / Evergreen / PIL / Yang Ming",
-      "voyage": "010E",
-      "operator": "COS",
-      "deadline": "21/12/26 12:00",
-      "gateOpening": "16/12/26 03:00",
-      "lineupBerth": "PROLONGAM"
-    },
     {
       "dateTime": "24/12 08:00",
       "name": "SEBASTIAO CABOTO",
@@ -50,7 +27,7 @@
       "lineupBerth": "TECON1.1"
     },
     {
-      "dateTime": "24/12 18:00",
+      "dateTime": "24/12 17:00",
       "name": "MERCOSUL GUARUJA",
       "draft": 10.6,
       "loa": 228.15,
@@ -94,6 +71,29 @@
       "deadline": "23/12/26 17:00",
       "gateOpening": "19/12/26 00:01",
       "lineupBerth": "TECON1.2"
+    },
+    {
+      "dateTime": "26/12 15:30",
+      "name": "MAERSK REDWOOD",
+      "draft": 9.4,
+      "loa": 200.0,
+      "beam": 36.4,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONT1",
+      "berthingSide": "boreste",
+      "imo": "9943085",
+      "type": "CONTAINER SHIP (FULLY CELLULAR)",
+      "flag": "SINGAPORE",
+      "terminal": "rio",
+      "service": "CONOSUR",
+      "serviceFull": "ABAC CONOSUR",
+      "consorcio": "Maersk / Sealand / Hapag-Lloyd",
+      "voyage": "652W",
+      "operator": "MSK",
+      "deadline": "24/12/26 12:00",
+      "gateOpening": "20/12/26 07:00",
+      "lineupBerth": "TECON1.1"
     },
     {
       "dateTime": "30/12 05:30",
