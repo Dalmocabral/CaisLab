@@ -1,31 +1,8 @@
 {
-  "updatedAt": "24/12/2026 04:05",
+  "updatedAt": "24/12/2026 12:56",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 8,
+  "count": 7,
   "maneuvers": [
-    {
-      "dateTime": "24/12 08:00",
-      "name": "SEBASTIAO CABOTO",
-      "draft": 9.4,
-      "loa": 228.0,
-      "beam": 37.37,
-      "maneuver": "E",
-      "berthFrom": "",
-      "berthTo": "TECONT1",
-      "berthingSide": "boreste",
-      "imo": "9602875",
-      "type": "CONTAINER SHIP (FULLY CELLULAR)",
-      "flag": "BRAZIL",
-      "terminal": "rio",
-      "service": "ALCT1",
-      "serviceFull": "ALCT1",
-      "consorcio": "",
-      "voyage": "652N",
-      "operator": "ALI",
-      "deadline": "23/12/26 17:00",
-      "gateOpening": "18/12/26 00:01",
-      "lineupBerth": "TECON1.1"
-    },
     {
       "dateTime": "24/12 17:00",
       "name": "MERCOSUL GUARUJA",
