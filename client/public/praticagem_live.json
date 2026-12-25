@@ -1,5 +1,5 @@
 {
-  "updatedAt": "24/12/2026 23:50",
+  "updatedAt": "25/12/2026 03:51",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 7,
   "maneuvers": [
@@ -29,7 +29,7 @@
     {
       "dateTime": "26/12 10:00",
       "name": "MAERSK REDWOOD",
-      "draft": 9.4,
+      "draft": 10.8,
       "loa": 200.0,
       "beam": 36.4,
       "maneuver": "E",
