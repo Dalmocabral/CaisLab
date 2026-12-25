@@ -1,31 +1,8 @@
 {
-  "updatedAt": "25/12/2026 11:14",
+  "updatedAt": "25/12/2026 11:50",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 7,
+  "count": 6,
   "maneuvers": [
-    {
-      "dateTime": "25/12 07:00",
-      "name": "MERCOSUL GUARUJA",
-      "draft": 10.4,
-      "loa": 228.15,
-      "beam": 32.2,
-      "maneuver": "E",
-      "berthFrom": "",
-      "berthTo": "TECONTPROLONG",
-      "berthingSide": "boreste",
-      "imo": "9539494",
-      "type": "CONTAINER SHIP (FULLY CELLULAR)",
-      "flag": "BRAZIL",
-      "terminal": "rio",
-      "service": "BRACO",
-      "serviceFull": "BRACO",
-      "consorcio": "Mercosul (Slot LOG-IN)",
-      "voyage": "201226",
-      "operator": "MER",
-      "deadline": "18/12/26 12:00",
-      "gateOpening": "14/12/26 06:00",
-      "lineupBerth": ""
-    },
     {
       "dateTime": "26/12 10:00",
       "name": "MAERSK REDWOOD",
