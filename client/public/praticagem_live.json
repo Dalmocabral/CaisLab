@@ -1,12 +1,12 @@
 {
-  "updatedAt": "25/12/2026 03:51",
+  "updatedAt": "25/12/2026 11:14",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 7,
   "maneuvers": [
     {
       "dateTime": "25/12 07:00",
       "name": "MERCOSUL GUARUJA",
-      "draft": 10.6,
+      "draft": 10.4,
       "loa": 228.15,
       "beam": 32.2,
       "maneuver": "E",
