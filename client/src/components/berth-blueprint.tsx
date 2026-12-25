@@ -33,7 +33,10 @@ import {
   type MooringLineType,
   type PortainerIncompatibility,
   checkPortainerIncompatibility,
+  type CroquiNote,
+  type CroquiNoteColor,
 } from "@/lib/berth-model";
+import { Pencil, StickyNote, Trash2 } from "lucide-react";
 
 import {
   Dialog,
@@ -55,7 +58,54 @@ interface BerthBlueprintProps {
   onMovePortainer?: (id: string, position: number) => void;
   onPortainerLimitHit?: (message: string) => void;
   onPortainerIncompatibilityAlert?: (incompatibility: PortainerIncompatibility) => void;
+  onAddNote?: (note: Omit<CroquiNote, "id">) => void;
+  onUpdateNote?: (id: string, patch: Partial<CroquiNote>) => void;
+  onDeleteNote?: (id: string) => void;
   isPresentationMode?: boolean;
+}
+
+const CROQUI_NOTE_STYLES: Record<
+  CroquiNoteColor,
+  { bg: string; border: string; text: string; pin: string; label: string }
+> = {
+  yellow: { bg: "#fef9c3", border: "#eab308", text: "#713f12", pin: "#ca8a04", label: "Amarelo" },
+  sky: { bg: "#e0f2fe", border: "#0284c7", text: "#0c4a6e", pin: "#0369a1", label: "Azul" },
+  emerald: { bg: "#dcfce7", border: "#16a34a", text: "#14532d", pin: "#15803d", label: "Verde" },
+  rose: { bg: "#ffe4e6", border: "#e11d48", text: "#881337", pin: "#be123c", label: "Alerta" },
+};
+
+function wrapNoteLines(text: string, maxCharsPerLine = 36): string[] {
+  const paragraphs = text.replace(/\r/g, "").split("\n");
+  const lines: string[] = [];
+
+  for (const para of paragraphs) {
+    const trimmed = para.trim();
+    if (!trimmed) {
+      lines.push("");
+      continue;
+    }
+    const words = trimmed.split(/\s+/);
+    let current = "";
+    for (const word of words) {
+      if (!current) {
+        current = word.length > maxCharsPerLine ? word.slice(0, maxCharsPerLine) : word;
+        let rest = word.length > maxCharsPerLine ? word.slice(maxCharsPerLine) : "";
+        while (rest.length > 0) {
+          lines.push(current);
+          current = rest.slice(0, maxCharsPerLine);
+          rest = rest.slice(maxCharsPerLine);
+        }
+      } else if (`${current} ${word}`.length <= maxCharsPerLine) {
+        current = `${current} ${word}`;
+      } else {
+        lines.push(current);
+        current = word;
+      }
+    }
+    if (current) lines.push(current);
+  }
+
+  return lines.length > 0 ? lines.slice(0, 12) : [""];
 }
 
 const PAD = 54;
@@ -3199,6 +3249,9 @@ export default function BerthBlueprint({
   onMovePortainer,
   onPortainerLimitHit,
   onPortainerIncompatibilityAlert,
+  onAddNote,
+  onUpdateNote,
+  onDeleteNote,
   isPresentationMode = false,
 }: BerthBlueprintProps) {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -3206,6 +3259,7 @@ export default function BerthBlueprint({
     | { kind: "vessel"; id: string; grabOffset: number }
     | { kind: "mooring"; vesselId: string; lineId: string }
     | { kind: "portainer"; id: string; grabOffset: number }
+    | { kind: "note"; id: string; grabX: number; grabY: number }
     | null
   >(null);
   const [activeBollardId, setActiveBollardId] = useState<string | null>(null);
@@ -3219,6 +3273,45 @@ export default function BerthBlueprint({
   const [alertIncompatibility, setAlertIncompatibility] = useState<PortainerIncompatibility | null>(null);
   // Armazena os pares portêiner:navio já confirmados pelo usuário ("Entendido/Ciente") para não reabrir o popup
   const [acknowledgedAlerts, setAcknowledgedAlerts] = useState<Set<string>>(() => new Set());
+  const [noteContextMenu, setNoteContextMenu] = useState<{
+    clientX: number;
+    clientY: number;
+    position: number;
+    y: number;
+    existingNote?: CroquiNote;
+  } | null>(null);
+  const [noteDraft, setNoteDraft] = useState<{
+    mode: "add" | "edit";
+    id?: string;
+    position: number;
+    y: number;
+    text: string;
+    color: CroquiNoteColor;
+  } | null>(null);
+  const noteTextareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (!noteContextMenu) return;
+    const handleDismiss = () => setNoteContextMenu(null);
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setNoteContextMenu(null);
+    };
+    window.addEventListener("mousedown", handleDismiss);
+    window.addEventListener("scroll", handleDismiss, true);
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      window.removeEventListener("mousedown", handleDismiss);
+      window.removeEventListener("scroll", handleDismiss, true);
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [noteContextMenu]);
+
+  useEffect(() => {
+    if (noteDraft) {
+      const timer = window.setTimeout(() => noteTextareaRef.current?.focus(), 40);
+      return () => window.clearTimeout(timer);
+    }
+  }, [noteDraft]);
 
   function handleDismissAlert(incomp: PortainerIncompatibility) {
     const pairKey = `${incomp.portainer.id}:${incomp.vessel.id}`;
@@ -3354,6 +3447,93 @@ export default function BerthBlueprint({
     svgRef.current?.setPointerCapture(event.pointerId);
   }
 
+  function onNotePointerDown(event: React.PointerEvent<SVGGElement>, note: CroquiNote) {
+    if (event.button !== 0 || isPresentationMode || !onUpdateNote) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const pt = pointAt(event.clientX, event.clientY);
+    dragRef.current = {
+      kind: "note",
+      id: note.id,
+      grabX: positionAt(event.clientX) - note.position,
+      grabY: pt.y - note.y,
+    };
+    svgRef.current?.setPointerCapture(event.pointerId);
+  }
+
+  function handleSvgContextMenu(event: React.MouseEvent<SVGSVGElement>) {
+    if (isPresentationMode || !onAddNote) return;
+    event.preventDefault();
+    const pt = pointAt(event.clientX, event.clientY);
+    const posMeters = Math.round(((pt.x - PAD) / scale) * 10) / 10;
+    const clampedY = Math.max(14, Math.min(HEIGHT - 24, Math.round(pt.y)));
+    setNoteContextMenu({
+      clientX: event.clientX,
+      clientY: event.clientY,
+      position: posMeters,
+      y: clampedY,
+    });
+  }
+
+  function handleNoteContextMenu(event: React.MouseEvent<SVGGElement>, note: CroquiNote) {
+    if (isPresentationMode || (!onAddNote && !onUpdateNote && !onDeleteNote)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setNoteContextMenu({
+      clientX: event.clientX,
+      clientY: event.clientY,
+      position: note.position,
+      y: note.y,
+      existingNote: note,
+    });
+  }
+
+  function openAddNoteModal(position: number, y: number) {
+    setNoteContextMenu(null);
+    setNoteDraft({
+      mode: "add",
+      position,
+      y,
+      text: "",
+      color: "yellow",
+    });
+  }
+
+  function openEditNoteModal(note: CroquiNote) {
+    setNoteContextMenu(null);
+    setNoteDraft({
+      mode: "edit",
+      id: note.id,
+      position: note.position,
+      y: note.y,
+      text: note.text,
+      color: note.color ?? "yellow",
+    });
+  }
+
+  function handleSaveNoteDraft(event?: React.FormEvent) {
+    event?.preventDefault();
+    if (!noteDraft) return;
+    const trimmed = noteDraft.text.trim();
+    if (!trimmed) return;
+
+    if (noteDraft.mode === "add") {
+      onAddNote?.({
+        position: noteDraft.position,
+        y: noteDraft.y,
+        text: trimmed,
+        color: noteDraft.color,
+        createdAt: new Date().toISOString(),
+      });
+    } else if (noteDraft.id) {
+      onUpdateNote?.(noteDraft.id, {
+        text: trimmed,
+        color: noteDraft.color,
+      });
+    }
+    setNoteDraft(null);
+  }
+
   function startMooringDrag(event: React.PointerEvent<SVGCircleElement>, vesselId: string, lineId: string, x: number, y: number) {
     if (event.button !== 0) return;
     event.preventDefault();
@@ -3389,6 +3569,11 @@ export default function BerthBlueprint({
       if (clamped.hitLimit && clamped.message) {
         onPortainerLimitHit?.(clamped.message);
       }
+    } else if (drag.kind === "note") {
+      const pt = pointAt(event.clientX, event.clientY);
+      const nextPos = Math.round((positionAt(event.clientX) - drag.grabX) * 10) / 10;
+      const nextY = Math.max(14, Math.min(HEIGHT - 24, Math.round(pt.y - drag.grabY)));
+      onUpdateNote?.(drag.id, { position: nextPos, y: nextY });
     } else {
       setLineDragPoint(pointAt(event.clientX, event.clientY));
     }
@@ -3470,6 +3655,7 @@ export default function BerthBlueprint({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
+        onContextMenu={handleSvgContextMenu}
       >
         <defs>
           <pattern id="water-grid" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -3814,7 +4000,7 @@ export default function BerthBlueprint({
                           y={lineY}
                           textAnchor="start"
                           style={{
-                            fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+                            fontFamily: '"Roboto", Arial, Helvetica, sans-serif',
                             fontSize: "8.2px",
                             fontWeight: 700,
                             fill: "#1e293b",
@@ -4449,6 +4635,72 @@ export default function BerthBlueprint({
             <text x={trackEnd} y="376" textAnchor="end" className="blueprint-footnote">{total} m · FIM DO CAIS</text>
           </>
         )}
+
+        {/* Anotações / Notas do Croqui */}
+        {(scenario.notes ?? []).map((note) => {
+          const style = CROQUI_NOTE_STYLES[note.color ?? "yellow"] ?? CROQUI_NOTE_STYLES.yellow;
+          const lines = wrapNoteLines(note.text, 36);
+          const maxLineChars = Math.max(8, ...lines.map((line) => line.length));
+          const boxW = Math.min(185, Math.max(66, maxLineChars * 3.85 + 14));
+          const boxH = lines.length * 9 + 11;
+          const anchorX = Math.max(10, Math.min(width - 10, trackStart + note.position * scale));
+          const anchorY = Math.max(10, Math.min(HEIGHT - 10, note.y));
+          const boxX = Math.max(6, Math.min(width - boxW - 6, anchorX));
+          const boxY = Math.max(6, Math.min(HEIGHT - boxH - 6, anchorY));
+
+          return (
+            <g
+              key={note.id}
+              className={!isPresentationMode && onUpdateNote ? "cursor-grab active:cursor-grabbing" : undefined}
+              onPointerDown={(event) => onNotePointerDown(event, note)}
+              onContextMenu={(event) => handleNoteContextMenu(event, note)}
+              onDoubleClick={(event) => {
+                if (isPresentationMode || !onUpdateNote) return;
+                event.stopPropagation();
+                openEditNoteModal(note);
+              }}
+            >
+              <title>
+                {isPresentationMode
+                  ? note.text
+                  : `${note.text}\n\nArraste para mover • Duplo clique ou botão direito para editar/excluir`}
+              </title>
+              <rect
+                x={boxX + 1}
+                y={boxY + 1.5}
+                width={boxW}
+                height={boxH}
+                rx={3.5}
+                fill="rgba(15, 23, 42, 0.1)"
+              />
+              <rect
+                x={boxX}
+                y={boxY}
+                width={boxW}
+                height={boxH}
+                rx={3.5}
+                fill={style.bg}
+                stroke={style.border}
+                strokeWidth="0.9"
+              />
+              <circle cx={boxX + 5.5} cy={boxY + 5.5} r={1.8} fill={style.pin} />
+              <text
+                x={boxX + 10}
+                y={boxY + 10.5}
+                fill={style.text}
+                fontSize="7"
+                fontWeight="400"
+                fontFamily='"Roboto", Arial, Helvetica, sans-serif'
+              >
+                {lines.map((line, index) => (
+                  <tspan key={`${note.id}-line-${index}`} x={boxX + 7} dy={index === 0 ? 0 : 9}>
+                    {line || " "}
+                  </tspan>
+                ))}
+              </text>
+            </g>
+          );
+        })}
       </svg>
 
       {/* Card flutuante com foto real e dados ao passar o mouse pelo cabeço */}
@@ -4724,6 +4976,157 @@ export default function BerthBlueprint({
         }}
         incompatibility={alertIncompatibility}
       />
+
+      {/* Menu de contexto (botão direito no croqui) */}
+      {noteContextMenu && (
+        <div
+          className="fixed z-50 min-w-[205px] rounded-lg border border-slate-200 bg-white p-1.5 shadow-xl text-xs text-slate-800"
+          style={{
+            left: Math.min(noteContextMenu.clientX, (typeof window !== "undefined" ? window.innerWidth : 1200) - 220),
+            top: Math.min(noteContextMenu.clientY, (typeof window !== "undefined" ? window.innerHeight : 800) - 150),
+          }}
+          onMouseDown={(e) => e.stopPropagation()}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <div className="px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wide text-slate-400 border-b border-slate-100 mb-1">
+            Croqui · Cota {Math.round(noteContextMenu.position)} m
+          </div>
+
+          {noteContextMenu.existingNote && onUpdateNote && (
+            <button
+              type="button"
+              onClick={() => openEditNoteModal(noteContextMenu.existingNote!)}
+              className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-700"
+            >
+              <Pencil className="h-3.5 w-3.5" />
+              Editar nota
+            </button>
+          )}
+
+          {noteContextMenu.existingNote && onDeleteNote && (
+            <button
+              type="button"
+              onClick={() => {
+                onDeleteNote(noteContextMenu.existingNote!.id);
+                setNoteContextMenu(null);
+              }}
+              className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left font-medium text-red-600 hover:bg-red-50"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              Excluir nota
+            </button>
+          )}
+
+          {onAddNote && (
+            <button
+              type="button"
+              onClick={() => openAddNoteModal(noteContextMenu.position, noteContextMenu.y)}
+              className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left font-semibold text-slate-800 hover:bg-amber-50 hover:text-amber-900"
+            >
+              <StickyNote className="h-3.5 w-3.5 text-amber-600" />
+              Adicionar nota
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Caixa de texto para criar / editar anotação no croqui */}
+      {noteDraft && (
+        <Dialog open={!!noteDraft} onOpenChange={(open) => !open && setNoteDraft(null)}>
+          <DialogContent className="sm:max-w-md bg-white text-slate-900 p-5">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-900">
+                <StickyNote className="h-4 w-4 text-amber-600" />
+                {noteDraft.mode === "add" ? "Adicionar nota no croqui" : "Editar nota do croqui"}
+              </DialogTitle>
+              <DialogDescription className="text-xs text-slate-500">
+                Posição no cais: {Math.round(noteDraft.position)} m. Esta anotação fica salva junto com o croqui.
+              </DialogDescription>
+            </DialogHeader>
+
+            <form onSubmit={handleSaveNoteDraft} className="space-y-3.5 pt-1">
+              <div>
+                <textarea
+                  ref={noteTextareaRef}
+                  rows={4}
+                  value={noteDraft.text}
+                  onChange={(e) => setNoteDraft((prev) => (prev ? { ...prev, text: e.target.value } : null))}
+                  onKeyDown={(e) => {
+                    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                      e.preventDefault();
+                      handleSaveNoteDraft();
+                    }
+                  }}
+                  placeholder="Digite a anotação operacional para este ponto do croqui..."
+                  className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-normal text-slate-900 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+                />
+                <p className="mt-1 text-[11px] text-slate-400">
+                  Dica: pressione Ctrl+Enter para salvar rapidamente. Você pode arrastar a nota pelo croqui.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-slate-600">Cor da nota:</span>
+                {(Object.keys(CROQUI_NOTE_STYLES) as CroquiNoteColor[]).map((colorKey) => {
+                  const s = CROQUI_NOTE_STYLES[colorKey];
+                  const selected = noteDraft.color === colorKey;
+                  return (
+                    <button
+                      key={colorKey}
+                      type="button"
+                      onClick={() => setNoteDraft((prev) => (prev ? { ...prev, color: colorKey } : null))}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-all ${
+                        selected ? "ring-2 ring-sky-500 ring-offset-1" : "opacity-80 hover:opacity-100"
+                      }`}
+                      style={{
+                        backgroundColor: s.bg,
+                        borderColor: s.border,
+                        color: s.text,
+                      }}
+                    >
+                      {s.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                <div>
+                  {noteDraft.mode === "edit" && noteDraft.id && onDeleteNote && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onDeleteNote(noteDraft.id!);
+                        setNoteDraft(null);
+                      }}
+                      className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      Excluir
+                    </button>
+                  )}
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setNoteDraft(null)}
+                    className="rounded-md border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={!noteDraft.text.trim()}
+                    className="rounded-md bg-sky-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+                  >
+                    Salvar nota
+                  </button>
+                </div>
+              </div>
+            </form>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 }

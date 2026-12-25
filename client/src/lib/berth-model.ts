@@ -3636,6 +3636,19 @@ export function checkPortainerIncompatibility(
   return null;
 }
 
+export type CroquiNoteColor = "yellow" | "sky" | "emerald" | "rose";
+
+export interface CroquiNote {
+  id: string;
+  /** Posição longitudinal no cais em metros */
+  position: number;
+  /** Coordenada vertical no croqui (eixo Y do SVG) */
+  y: number;
+  text: string;
+  color?: CroquiNoteColor;
+  createdAt?: string;
+}
+
 export interface Scenario {
   name: string;
   clearance: number;
@@ -3644,6 +3657,7 @@ export interface Scenario {
   bollards: Bollard[];
   portainers?: Portainer[];
   showPortainers?: boolean;
+  notes?: CroquiNote[];
 }
 
 export interface BerthIssue {
@@ -4102,6 +4116,36 @@ export function normalizeScenario(value: unknown): Scenario | null {
       portainers = DEFAULT_PORTAINERS.map((p) => ({ ...p }));
     }
 
+    const notes: CroquiNote[] = Array.isArray(value.notes)
+      ? (value.notes as unknown[]).flatMap((raw) => {
+          if (!isRecord(raw) || typeof raw.text !== "string") return [];
+          const trimmedText = raw.text.trim();
+          if (!trimmedText) return [];
+          const position =
+            typeof raw.position === "number" && Number.isFinite(raw.position)
+              ? Math.round(raw.position * 10) / 10
+              : 0;
+          const y =
+            typeof raw.y === "number" && Number.isFinite(raw.y)
+              ? Math.max(14, Math.min(372, Math.round(raw.y)))
+              : 40;
+          const color: CroquiNoteColor =
+            raw.color === "sky" || raw.color === "emerald" || raw.color === "rose"
+              ? raw.color
+              : "yellow";
+          return [
+            {
+              id: typeof raw.id === "string" && raw.id ? raw.id : makeId("note"),
+              position,
+              y,
+              text: trimmedText,
+              color,
+              createdAt: typeof raw.createdAt === "string" ? raw.createdAt : undefined,
+            },
+          ];
+        })
+      : [];
+
   return {
     name: value.name,
     clearance: Math.max(0, value.clearance),
@@ -4110,6 +4154,7 @@ export function normalizeScenario(value: unknown): Scenario | null {
     bollards,
     portainers,
     showPortainers,
+    notes,
   };
 }
 

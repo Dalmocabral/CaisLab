@@ -24,7 +24,9 @@ import {
   Layers,
   Camera,
   ExternalLink,
+  FolderOpen,
   Image as ImageIcon,
+  Save,
 } from "lucide-react";
 import {
   Dialog,
@@ -39,6 +41,12 @@ import AddVesselModal from "@/components/AddVesselModal";
 import BerthViewModal from "@/components/BerthViewModal";
 import Berth3DModal from "@/components/Berth3DModal";
 import SystemIntegrityModal from "@/components/SystemIntegrityModal";
+import { LoadPlanModal, SavePlanModal } from "@/components/PlanCloudModals";
+import {
+  ReleaseNotesModal,
+  hasDismissedCurrentReleaseNotes,
+} from "@/components/ReleaseNotesModal";
+import { getBerthPlanById } from "@/lib/supabase-plans";
 import { preloadContainerTextures } from "@/components/Berth3DViewer";
 import {
   calculateIssues,
@@ -68,6 +76,7 @@ import {
   VESSEL_COLORS,
   type BerthSegment,
   type BerthingSide,
+  type CroquiNote,
   type Scenario,
   type Vessel,
   type VesselColor,
@@ -128,6 +137,11 @@ export default function Simulator() {
 
   // Verificação de integridade e autoria do software (gatilhos secretos)
   const [isSystemIntegrityModalOpen, setIsSystemIntegrityModalOpen] = useState(false);
+  const [isSavePlanModalOpen, setIsSavePlanModalOpen] = useState(false);
+  const [isLoadPlanModalOpen, setIsLoadPlanModalOpen] = useState(false);
+  const [isReleaseNotesOpen, setIsReleaseNotesOpen] = useState<boolean>(
+    () => !hasDismissedCurrentReleaseNotes()
+  );
   const logoClickCountRef = useRef(0);
   const logoClickTimerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -156,6 +170,32 @@ export default function Simulator() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const planId = new URLSearchParams(window.location.search).get("plan");
+    if (!planId) return;
+    let cancelled = false;
+
+    void getBerthPlanById(planId)
+      .then((plan) => {
+        if (cancelled) return;
+        if (!plan) {
+          setNotice("Planejamento compartilhado não encontrado ou removido.");
+          return;
+        }
+        setScenario(plan.scenario);
+        setSelectedVesselId(plan.scenario.vessels[0]?.id ?? null);
+        setNotice(`Planejamento "${plan.plan_name || "compartilhado"}" carregado (por ${plan.created_by}).`);
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        setNotice(error instanceof Error ? error.message : "Erro ao abrir planejamento compartilhado.");
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -453,6 +493,33 @@ export default function Simulator() {
     }));
   }
 
+  function addCroquiNote(note: Omit<CroquiNote, "id">) {
+    const newNote: CroquiNote = {
+      ...note,
+      id: makeId("nota"),
+    };
+    setScenario((current) => ({
+      ...current,
+      notes: [...(current.notes ?? []), newNote],
+    }));
+    setNotice("Nota adicionada ao croqui.");
+  }
+
+  function updateCroquiNote(id: string, patch: Partial<CroquiNote>) {
+    setScenario((current) => ({
+      ...current,
+      notes: (current.notes ?? []).map((item) => (item.id === id ? { ...item, ...patch } : item)),
+    }));
+  }
+
+  function deleteCroquiNote(id: string) {
+    setScenario((current) => ({
+      ...current,
+      notes: (current.notes ?? []).filter((item) => item.id !== id),
+    }));
+    setNotice("Nota removida do croqui.");
+  }
+
   function addMooringLine(vesselId: string) {
     const vessel = scenario.vessels.find((item) => item.id === vesselId);
     const type: MooringLineType = "lancante-proa";
@@ -657,6 +724,25 @@ export default function Simulator() {
           <span className="saved-stamp">
             {storageError ? "Armazenamento indisponível" : lastSaved ? `Salvo ${lastSaved.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : "Salvando…"}
           </span>
+          {/* Salvar / Carregar Planejamento */}
+          <button
+            className="button button-quiet text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 border border-emerald-200/90 shadow-xs font-semibold"
+            type="button"
+            onClick={() => setIsSavePlanModalOpen(true)}
+            title="Salvar planejamento atual para abrir em qualquer computador"
+          >
+            <Save size={14} className="text-emerald-700" /> <span>Salvar</span>
+          </button>
+
+          <button
+            className="button button-quiet text-indigo-700 hover:text-indigo-800 hover:bg-indigo-50 border border-indigo-200/90 shadow-xs font-semibold"
+            type="button"
+            onClick={() => setIsLoadPlanModalOpen(true)}
+            title="Carregar planejamento salvo de qualquer computador"
+          >
+            <FolderOpen size={14} className="text-indigo-700" /> <span>Carregar</span>
+          </button>
+
           {/* 1. Visualização 2D */}
           <button
             className="button button-quiet text-[#0284c7] hover:text-[#0369a1] hover:bg-sky-50 border border-sky-200/90 shadow-xs font-semibold"
@@ -842,7 +928,7 @@ export default function Simulator() {
                 {hasCapacityWarning || hasPositionWarning ? <AlertTriangle size={13} /> : <CheckCircle2 size={13} />}
                 {hasCapacityWarning ? "REQUISITO ULTRAPASSA O CAIS" : hasPositionWarning ? "REVER POSIÇÕES LINEARES" : "SEM ALERTA DE OCUPAÇÃO LINEAR"}
               </span>
-              <span className="blueprint-summary-explainer">Zoom proporcional: não altera medidas. Cabeços 309–277 com cotas em metros e tipos por cor. Clique no cabeço para editar número, tipo e distância.</span>
+              <span className="blueprint-summary-explainer">Zoom proporcional: não altera medidas. Cabeços 309–277 por cor; clique no cabeço para editar ou use botão direito no croqui para adicionar nota.</span>
               <button className="reset-button" type="button" onClick={restoreDemo}>Restaurar demonstração</button>
             </div>
 
@@ -856,6 +942,9 @@ export default function Simulator() {
               onUpdateBollard={updateBollard}
               onMovePortainer={(id, position) => patchPortainer(id, { position })}
               onPortainerLimitHit={(msg) => setNotice(msg)}
+              onAddNote={addCroquiNote}
+              onUpdateNote={updateCroquiNote}
+              onDeleteNote={deleteCroquiNote}
             />
 
             <div className="blueprint-legend">
@@ -1351,6 +1440,22 @@ export default function Simulator() {
             </span>
             <span style={{ color: "#94a3a8" }}>•</span>
             <span style={{ color: "#64748b" }}>Simulador de atracação portuária</span>
+            <span style={{ color: "#94a3a8" }}>•</span>
+            <button
+              type="button"
+              onClick={() => setIsReleaseNotesOpen(true)}
+              style={{
+                background: "transparent",
+                border: 0,
+                padding: 0,
+                color: "#0284c7",
+                fontWeight: 600,
+                fontSize: "11px",
+                cursor: "pointer",
+              }}
+            >
+              Nota de atualização
+            </button>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
@@ -1732,6 +1837,36 @@ export default function Simulator() {
         <SystemIntegrityModal
           isOpen={isSystemIntegrityModalOpen}
           onClose={() => setIsSystemIntegrityModalOpen(false)}
+        />
+
+        {/* Modais de Persistência Compartilhada (Supabase) */}
+        <SavePlanModal
+          open={isSavePlanModalOpen}
+          onOpenChange={setIsSavePlanModalOpen}
+          scenario={scenario}
+          onSaved={(plan) => {
+            setNotice(
+              plan.storage_source === "supabase"
+                ? `Planejamento "${plan.plan_name}" salvo na nuvem.`
+                : `Planejamento "${plan.plan_name}" salvo localmente neste navegador.`
+            );
+          }}
+        />
+
+        <LoadPlanModal
+          open={isLoadPlanModalOpen}
+          onOpenChange={setIsLoadPlanModalOpen}
+          onLoadPlan={(plan) => {
+            setScenario(plan.scenario);
+            setSelectedVesselId(plan.scenario.vessels[0]?.id ?? null);
+            setNotice(`Planejamento "${plan.plan_name}" carregado (criado por ${plan.created_by}).`);
+          }}
+        />
+
+        {/* Modal de Nota de Atualização (exibido automaticamente 1x por versão) */}
+        <ReleaseNotesModal
+          open={isReleaseNotesOpen}
+          onClose={() => setIsReleaseNotesOpen(false)}
         />
       </main>
     </div>
