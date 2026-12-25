@@ -25,6 +25,8 @@ import {
   clampPortainerPosition,
   normalizeVesselType,
   resolveVesselSuperstructure,
+  resolveAutoVesselLayoutPattern,
+  isManuallyConfiguredVessel,
   get40ftBayPair,
   getOccupiedBayNumbers,
   type Vessel,
@@ -139,7 +141,10 @@ function renderContainerDeck(
   const isCmaCgmXiamen = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("XIAMEN");
   const isDanube = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("DANUBE");
   const isCoscoRhine = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("COSCO") && vessel.name.toUpperCase().includes("RHINE");
+  const isCoscoPeru = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("COSCO") && vessel.name.toUpperCase().includes("PERU");
   const isFrancoiseSagan = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("FRANCOISE") && vessel.name.toUpperCase().includes("SAGAN");
+  const autoPattern = !isManuallyConfiguredVessel(vessel) ? resolveAutoVesselLayoutPattern(vessel) : null;
+  const effectiveBayCount = vessel.bayCount ?? vessel.bays ?? vessel.maxBayNumber ?? autoPattern?.bayCount;
   const bays = isDalianExpress
     ? Array.from({ length: 38 }, (_, index) => index * 2 + 1)
     : isDusseldorf
@@ -246,10 +251,12 @@ function renderContainerDeck(
         65, 67,
         69, 70,
       ]
+    : isCoscoPeru
+    ? bayNumberSequence(78)
     : isMercosulGuaruja
     ? Array.from({ length: 25 }, (_, index) => index * 2 + 1)
-    : bayNumberSequence(vessel.bayCount ?? vessel.bays ?? vessel.maxBayNumber, vessel.name);
-  const rows = rowNumberSequence(vessel.rowCount ?? vessel.rows);
+    : bayNumberSequence(effectiveBayCount, vessel.name);
+  const rows = rowNumberSequence(vessel.rowCount ?? vessel.rows ?? autoPattern?.rowCount);
   const effectiveRows = rows.length > 0
     ? rows
     : rowNumberSequence(Math.max(4, Math.min(20, Math.round(vesselHeight / 2.7))));
@@ -260,7 +267,7 @@ function renderContainerDeck(
   const cellHeight = containerHeight / Math.max(1, activeRowCount);
 
   // Modo 1: Casaria 100% na popa (All-Aft, como CMA CGM Veracruz)
-  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube && !isCoscoRhine && !isFrancoiseSagan;
+  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube && !isCoscoRhine && !isCoscoPeru && !isFrancoiseSagan;
 
   const aftHouseW = Math.max(12, Math.min(24, vesselWidth * 0.065));
   const aftHouseH = Math.max(14, containerHeight * 0.88);
@@ -283,7 +290,8 @@ function renderContainerDeck(
     vessel.name.toUpperCase().includes("BRASIL") ||
     vessel.name.toUpperCase().includes("ARGENTINA") ||
     vessel.name.toUpperCase().includes("URUGUAY") ||
-    vessel.name.toUpperCase().includes("MEXICO")
+    vessel.name.toUpperCase().includes("MEXICO") ||
+    vessel.name.toUpperCase().includes("PERU")
   );
   const isCmaCgmClass = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("CMA CGM") && (
     vessel.name.toUpperCase().includes("KRYPTON") ||
@@ -323,7 +331,7 @@ function renderContainerDeck(
   const hasSpecialBridge55_57 = (isNykRumina || isSeaspanEmpire || isZimWilmington || isFrancoiseSagan) && idx55 !== -1 && idx57 !== -1;
   const hasKotaElokBridge = isKotaElok && idx23 !== -1 && idx25 !== -1;
   const hasFreeportBridge = isMaerskFreeport && idx47 !== -1 && idx49 !== -1;
-  const hasPatmosBridge = isPatmosExpress && idx19 !== -1 && idx21 !== -1;
+  const hasPatmosBridge = (isPatmosExpress || isCoscoPeru) && idx19 !== -1 && idx21 !== -1;
   const hasPatmosFunnel = isPatmosExpress && config.separateFunnel && idx47 !== -1 && idx49 !== -1;
   const hasMonteAlegreBridge = isMonteAlegre && idx51 !== -1 && idx53 !== -1;
   const hasDusseldorfBridge = isDusseldorf && idx57 !== -1 && idx59 !== -1;
@@ -337,7 +345,7 @@ function renderContainerDeck(
   const hasCoscoRhineBridge = isCoscoRhine && idx23 !== -1 && idx25 !== -1;
   const hasCoscoRhineFunnel = isCoscoRhine && config.separateFunnel && idx59 !== -1 && idx61 !== -1;
 
-  const isEverFitClass = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("EVER") && (
+  const isEverFitClass = typeof vessel.name === "string" && (vessel.loa ?? 334) >= 320 && vessel.name.toUpperCase().includes("EVER") && (
     vessel.name.toUpperCase().includes("FIT") ||
     vessel.name.toUpperCase().includes("FAR") ||
     vessel.name.toUpperCase().includes("FAME") ||
@@ -642,7 +650,8 @@ function renderContainerDeck(
               vessel.name.toUpperCase().includes("BRASIL") ||
               vessel.name.toUpperCase().includes("ARGENTINA") ||
               vessel.name.toUpperCase().includes("URUGUAY") ||
-              vessel.name.toUpperCase().includes("MEXICO")
+              vessel.name.toUpperCase().includes("MEXICO") ||
+              vessel.name.toUpperCase().includes("PERU")
             );
 
             // No navio Veracruz e KOTA SINGA, remove a bay 49 e deixa a 50 centralizada entre a divisão dos contêineres de 20' (_ 50 _ | passadiço)

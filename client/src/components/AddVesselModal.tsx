@@ -216,6 +216,7 @@ export default function AddVesselModal({
       (upperName.includes("VERACRUZ") ? KNOWN_VESSEL_DEFAULTS["CMA CGM VERACRUZ"] :
       upperName.includes("FORTALEZA") ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["MERCOSUL FORTALEZA"]) :
       (upperName.includes("COSCO") && upperName.includes("RHINE")) ? KNOWN_VESSEL_DEFAULTS["COSCO SHIPPING RHINE"] :
+      (upperName.includes("COSCO") && upperName.includes("PERU")) ? KNOWN_VESSEL_DEFAULTS["COSCO SHIPPING PERU"] :
       (upperName.includes("FRANCOISE") && upperName.includes("SAGAN")) ? KNOWN_VESSEL_DEFAULTS["CMA CGM FRANCOISE SAGAN"] :
       (upperName.includes("COSCO") && (upperName.includes("CHILE") || upperName.includes("BRAZIL") || upperName.includes("BRASIL") || upperName.includes("ARGENTINA") || upperName.includes("URUGUAY"))) ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["COSCO SHIPPING BRAZIL"]) :
       (upperName.includes("EVER") && (upperName.includes("FIT") || upperName.includes("FAR") || upperName.includes("FAME") || upperName.includes("FASHION") || upperName.includes("FORTUNE"))) ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["EVER FIT"]) :
@@ -319,6 +320,7 @@ export default function AddVesselModal({
       (upperName.includes("VERACRUZ") ? KNOWN_VESSEL_DEFAULTS["CMA CGM VERACRUZ"] :
       upperName.includes("FORTALEZA") ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["MERCOSUL FORTALEZA"]) :
       (upperName.includes("COSCO") && upperName.includes("RHINE")) ? KNOWN_VESSEL_DEFAULTS["COSCO SHIPPING RHINE"] :
+      (upperName.includes("COSCO") && upperName.includes("PERU")) ? KNOWN_VESSEL_DEFAULTS["COSCO SHIPPING PERU"] :
       (upperName.includes("FRANCOISE") && upperName.includes("SAGAN")) ? KNOWN_VESSEL_DEFAULTS["CMA CGM FRANCOISE SAGAN"] :
       (upperName.includes("COSCO") && (upperName.includes("CHILE") || upperName.includes("BRAZIL") || upperName.includes("BRASIL") || upperName.includes("ARGENTINA") || upperName.includes("URUGUAY"))) ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["COSCO SHIPPING BRAZIL"]) :
       (upperName.includes("EVER") && (upperName.includes("FIT") || upperName.includes("FAR") || upperName.includes("FAME") || upperName.includes("FASHION") || upperName.includes("FORTUNE"))) ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["EVER FIT"]) : undefined);

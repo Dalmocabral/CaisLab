@@ -20,6 +20,8 @@ import {
   VESSEL_COLORS,
   getVesselContainerDeckPlan,
   getAssetUrl,
+  resolveAutoVesselLayoutPattern,
+  isManuallyConfiguredVessel,
 } from "@/lib/berth-model";
 
 interface Berth3DViewerProps {
@@ -1108,12 +1110,13 @@ function addVessel(
     // 🚢 MODELOS CONVENCIONAIS (CONTAINER, CHEMICAL TANKER, PRODUCT TANKER, GENERAL CARGO)
     // Superestrutura na RÉ
     // =========================================================================
-    const tiers = normalizeTierCount(vessel.tierCount ?? vessel.tiers) ?? defaultTierCountForBeam(beam);
+    const autoPattern = isContainer && !isManuallyConfiguredVessel(vessel) ? resolveAutoVesselLayoutPattern(vessel) : null;
+    const tiers = normalizeTierCount(vessel.tierCount ?? vessel.tiers) ?? autoPattern?.tierCount ?? defaultTierCountForBeam(beam);
     const topContainerY = deckHeight + 1.38 + tiers * 2.68;
     const towerHeight = isFrioMarathon ? 14.2 : isContainer ? Math.max(15.2, topContainerY - deckHeight + 4.2) : 13.5;
     const deckPlan = isContainer ? getVesselContainerDeckPlan(vessel) : null;
     const isAllAft = isFrioMarathon ? true : (deckPlan ? deckPlan.isAllAft : (vessel.bridgePosition !== "between-bays"));
-    const totalBays = vessel.bayCount ?? vessel.bays ?? 50;
+    const totalBays = vessel.bayCount ?? vessel.bays ?? autoPattern?.bayCount ?? 50;
     const hasSeparateFunnel = deckPlan ? deckPlan.hasSeparateFunnel : (isContainer && !isAllAft && Boolean(vessel.separateFunnel));
     const houseLength = isFrioMarathon
       ? 15.5
@@ -1561,7 +1564,7 @@ function addVessel(
       // Fileiras transversais (boca) modeladas na proporção real de contêineres marítimos (~2.44m de largura ISO)
       const usableBeam = beam * 0.82;
       const userRows = normalizeRowCount(vessel.rowCount ?? vessel.rows);
-      const rows = userRows ?? Math.max(4, Math.min(24, Math.round(usableBeam / 2.7)));
+      const rows = userRows ?? autoPattern?.rowCount ?? Math.max(4, Math.min(24, Math.round(usableBeam / 2.7)));
       const rowSpacing = usableBeam / rows;
       const containerWidth = Math.max(2.1, rowSpacing - 0.28);
       const tiers = normalizeTierCount(vessel.tierCount ?? vessel.tiers) ?? defaultTierCountForBeam(beam);

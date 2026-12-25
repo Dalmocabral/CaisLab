@@ -85,6 +85,8 @@ import {
   MAX_TIER_COUNT,
   normalizeTierCount,
   isManuallyConfiguredVessel,
+  resolveAutoVesselLayoutPattern,
+  resolveVesselSuperstructure,
   KNOWN_VESSEL_DEFAULTS,
 } from "@/lib/berth-model";
 import { saveVesselToCatalog, fetchVesselCatalog, type CatalogVessel } from "@/lib/vessel-catalog";
@@ -994,7 +996,9 @@ export default function Simulator() {
                     </select>
                   </div>
                 </div>
-                {normalizeVesselType(selectedVessel.vesselType ?? (selectedVessel as any).type, selectedVessel.name) === "container" && (
+                {normalizeVesselType(selectedVessel.vesselType ?? (selectedVessel as any).type, selectedVessel.name) === "container" && (() => {
+                  const autoPattern = !isManuallyConfiguredVessel(selectedVessel) ? resolveAutoVesselLayoutPattern(selectedVessel) : null;
+                  return (
                   <>
                     <div className="field-row" style={{ gridTemplateColumns: "1fr 1fr 1fr" }}>
                       <div>
@@ -1007,7 +1011,7 @@ export default function Simulator() {
                             max={MAX_BAY_COUNT}
                             step="1"
                             inputMode="numeric"
-                            placeholder={`1–${MAX_BAY_COUNT}`}
+                            placeholder={autoPattern ? String(autoPattern.bayCount) : `1–${MAX_BAY_COUNT}`}
                             value={selectedVessel.bayCount ?? selectedVessel.bays ?? selectedVessel.maxBayNumber ?? ""}
                             onChange={(event) => {
                               const bayCount = event.target.value === "" ? undefined : normalizeBayCount(event.target.value);
@@ -1028,7 +1032,7 @@ export default function Simulator() {
                             max={MAX_ROW_COUNT}
                             step="1"
                             inputMode="numeric"
-                            placeholder={`1–${MAX_ROW_COUNT}`}
+                            placeholder={autoPattern ? String(autoPattern.rowCount) : `1–${MAX_ROW_COUNT}`}
                             value={selectedVessel.rowCount ?? selectedVessel.rows ?? ""}
                             onChange={(event) => {
                               const rowCount = event.target.value === "" ? undefined : normalizeRowCount(event.target.value);
@@ -1049,7 +1053,7 @@ export default function Simulator() {
                             max={MAX_TIER_COUNT}
                             step="1"
                             inputMode="numeric"
-                            placeholder={`1–${MAX_TIER_COUNT}`}
+                            placeholder={autoPattern ? String(autoPattern.tierCount) : `1–${MAX_TIER_COUNT}`}
                             value={selectedVessel.tierCount ?? selectedVessel.tiers ?? ""}
                             onChange={(event) => {
                               const tierCount = event.target.value === "" ? undefined : normalizeTierCount(event.target.value);
@@ -1062,7 +1066,8 @@ export default function Simulator() {
                       </div>
                     </div>
                   </>
-                )}
+                  );
+                })()}
 
                 {/* Foto da Embarcação (Exibida para QUALQUER tipo de navio: Carga Geral / BBC, Porta-Contêineres, Petroleiro, etc.) */}
                 {(() => {
@@ -1096,18 +1101,31 @@ export default function Simulator() {
                 })()}
 
                 {/* Layout da Superestrutura (Posição do Passadiço & Chaminé - colocado abaixo da imagem) */}
-                {normalizeVesselType(selectedVessel.vesselType ?? (selectedVessel as any).type, selectedVessel.name) === "container" && (
+                {normalizeVesselType(selectedVessel.vesselType ?? (selectedVessel as any).type, selectedVessel.name) === "container" && (() => {
+                  const autoPattern = !isManuallyConfiguredVessel(selectedVessel) ? resolveAutoVesselLayoutPattern(selectedVessel) : null;
+                  const resolvedSuper = resolveVesselSuperstructure(selectedVessel);
+                  const activeBridgePosition = selectedVessel.bridgePosition ?? resolvedSuper.bridgePosition;
+                  const activeSeparateFunnel = selectedVessel.separateFunnel ?? resolvedSuper.separateFunnel;
+                  return (
                   <div className="mt-3 pt-3 border-t border-[#edf1f2] space-y-2.5">
+                    {autoPattern && (
+                      <div className="rounded-md bg-sky-50 border border-sky-200 px-2.5 py-1.5 text-[11px] text-sky-900">
+                        <span className="font-semibold">Padrão automático estimado:</span> {autoPattern.patternLabel} · {autoPattern.bayCount} bays, {autoPattern.rowCount} rows
+                        {autoPattern.bridgePosition === "all-aft"
+                          ? ", casaria na popa"
+                          : `, passadiço bay ${autoPattern.bridgeBay}${autoPattern.separateFunnel ? `, chaminé bay ${autoPattern.funnelBay}` : ""}`}
+                      </div>
+                    )}
                     <div>
                       <label className="field-label" htmlFor="vessel-bridge-position">Posição do Passadiço</label>
                       <select
                         id="vessel-bridge-position"
                         className="side-select"
-                        value={selectedVessel.bridgePosition ?? "all-aft"}
+                        value={activeBridgePosition}
                         onChange={(event) => {
                           const bridgePosition = event.target.value as "all-aft" | "between-bays";
-                          patchVessel(selectedVessel.id, { bridgePosition });
-                          scheduleContainerLayoutCatalogSave(selectedVessel, undefined, undefined, { bridgePosition });
+                          patchVessel(selectedVessel.id, { bridgePosition, isManualLayout: true });
+                          scheduleContainerLayoutCatalogSave(selectedVessel, undefined, undefined, { bridgePosition, isManualLayout: true });
                         }}
                       >
                         <option value="all-aft">Na Popa Extrema (All Aft - Ex: CMA CGM Veracruz)</option>
@@ -1115,7 +1133,7 @@ export default function Simulator() {
                       </select>
                     </div>
 
-                    {selectedVessel.bridgePosition === "between-bays" && (
+                    {activeBridgePosition === "between-bays" && (
                       <div className="space-y-2.5 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
                         <div>
                           <label className="field-label" htmlFor="vessel-bridge-bay">Bay do Passadiço (onde morre a bay)</label>
@@ -1126,20 +1144,24 @@ export default function Simulator() {
                               min="1"
                               max={MAX_BAY_COUNT}
                               step="1"
-                              placeholder="34"
+                              placeholder={String(resolvedSuper.bridgeBay ?? 34)}
                               value={selectedVessel.bridgeBay !== undefined && selectedVessel.bridgeBay !== null ? selectedVessel.bridgeBay : ""}
                               onChange={(event) => {
                                 const raw = event.target.value;
                                 const bridgeBay = raw === "" ? undefined : Math.max(1, Math.min(MAX_BAY_COUNT, Number(raw)));
                                 patchVessel(selectedVessel.id, {
+                                  bridgePosition: "between-bays",
                                   bridgeBay,
                                   bridgeBayStart: bridgeBay,
                                   bridgeBayEnd: bridgeBay,
+                                  isManualLayout: true,
                                 });
                                 scheduleContainerLayoutCatalogSave(selectedVessel, undefined, undefined, {
+                                  bridgePosition: "between-bays",
                                   bridgeBay,
                                   bridgeBayStart: bridgeBay,
                                   bridgeBayEnd: bridgeBay,
+                                  isManualLayout: true,
                                 });
                               }}
                             />
@@ -1152,11 +1174,11 @@ export default function Simulator() {
                             id="vessel-separate-funnel"
                             type="checkbox"
                             className="rounded border-slate-300 text-teal-600 focus:ring-teal-500"
-                            checked={Boolean(selectedVessel.separateFunnel)}
+                            checked={Boolean(activeSeparateFunnel)}
                             onChange={(event) => {
                               const separateFunnel = event.target.checked;
-                              patchVessel(selectedVessel.id, { separateFunnel });
-                              scheduleContainerLayoutCatalogSave(selectedVessel, undefined, undefined, { separateFunnel });
+                              patchVessel(selectedVessel.id, { bridgePosition: "between-bays", separateFunnel, isManualLayout: true });
+                              scheduleContainerLayoutCatalogSave(selectedVessel, undefined, undefined, { bridgePosition: "between-bays", separateFunnel, isManualLayout: true });
                             }}
                           />
                           <label htmlFor="vessel-separate-funnel" className="text-xs font-semibold text-[#2d4b58] cursor-pointer">
@@ -1164,7 +1186,7 @@ export default function Simulator() {
                           </label>
                         </div>
 
-                        {selectedVessel.separateFunnel && (
+                        {activeSeparateFunnel && (
                           <div>
                             <label className="field-label" htmlFor="vessel-funnel-bay">Bay da Chaminé (onde morre a bay)</label>
                             <div className="unit-input">
@@ -1174,20 +1196,26 @@ export default function Simulator() {
                                 min="1"
                                 max={MAX_BAY_COUNT}
                                 step="1"
-                                placeholder="54"
+                                placeholder={String(resolvedSuper.funnelBay ?? 54)}
                                 value={selectedVessel.funnelBay !== undefined && selectedVessel.funnelBay !== null ? selectedVessel.funnelBay : ""}
                                 onChange={(event) => {
                                   const raw = event.target.value;
                                   const funnelBay = raw === "" ? undefined : Math.max(1, Math.min(MAX_BAY_COUNT, Number(raw)));
                                   patchVessel(selectedVessel.id, {
+                                    bridgePosition: "between-bays",
+                                    separateFunnel: true,
                                     funnelBay,
                                     funnelBayStart: funnelBay,
                                     funnelBayEnd: funnelBay,
+                                    isManualLayout: true,
                                   });
                                   scheduleContainerLayoutCatalogSave(selectedVessel, undefined, undefined, {
+                                    bridgePosition: "between-bays",
+                                    separateFunnel: true,
                                     funnelBay,
                                     funnelBayStart: funnelBay,
                                     funnelBayEnd: funnelBay,
+                                    isManualLayout: true,
                                   });
                                 }}
                               />
@@ -1198,7 +1226,8 @@ export default function Simulator() {
                       </div>
                     )}
                   </div>
-                )}
+                  );
+                })()}
 
                 <div className="field-row gangway-field-row">
                   <div>

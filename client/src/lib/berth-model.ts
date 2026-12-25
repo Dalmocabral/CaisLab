@@ -286,6 +286,256 @@ export interface VesselSuperstructure {
   funnelBayEnd?: number;
 }
 
+export interface AutoVesselLayoutPattern {
+  bayCount: number;
+  rowCount: number;
+  tierCount: number;
+  bridgePosition: BridgePositionType;
+  bridgeBay?: number;
+  separateFunnel: boolean;
+  funnelBay?: number;
+  patternLabel: string;
+}
+
+function snapTo40ftHatchCenter(approxBay: number, maxBay: number): number {
+  const minCenter = 6;
+  const maxCenter = Math.max(minCenter, maxBay - 6);
+  const k = Math.round((approxBay - 2) / 4);
+  const snapped = Math.max(minCenter, Math.min(maxCenter, k * 4 + 2));
+  return snapped;
+}
+
+export function defaultRowCountForBeam(beam: number, loa?: number): number {
+  if (beam >= 48) return 20;
+  if (beam >= 42) return 17;
+  if (beam >= 39) return 16;
+  if (beam >= 37) return (loa ?? 0) >= 245 ? 15 : 14;
+  if (beam >= 34) return 14;
+  if (beam >= 31) return 13;
+  return Math.max(8, Math.min(MAX_ROW_COUNT, Math.round(beam / 2.55)));
+}
+
+/**
+ * Gera um padrão automático estimado (armador + porte LOA × Boca) apenas para
+ * navios porta-contêineres que NÃO foram configurados manualmente.
+ */
+export function resolveAutoVesselLayoutPattern(vessel: Partial<Vessel>): AutoVesselLayoutPattern | null {
+  const vType = normalizeVesselType(vessel.vesselType ?? (vessel as any).type, vessel.name);
+  if (vType !== "container") return null;
+
+  const upperName = (vessel.name ?? "").trim().toUpperCase();
+  const loa = Math.max(1, vessel.loa ?? 200);
+  const beam = Math.max(1, vessel.beam ?? 32);
+  const rowCount = defaultRowCountForBeam(beam, loa);
+  const tierCount = beam >= 48 ? 6 : 5;
+
+  // Camada 1: Padrões por Armador + Classe de Dimensão (séries conhecidas)
+  if (upperName.includes("COSCO") && beam >= 48) {
+    if (loa >= 325) {
+      return {
+        bayCount: 78,
+        rowCount,
+        tierCount,
+        bridgePosition: "between-bays",
+        bridgeBay: 22,
+        separateFunnel: true,
+        funnelBay: 64,
+        patternLabel: "COSCO Twin-Island 14k+ TEU",
+      };
+    }
+    if (loa >= 290) {
+      return {
+        bayCount: 70,
+        rowCount,
+        tierCount,
+        bridgePosition: "between-bays",
+        bridgeBay: 22,
+        separateFunnel: true,
+        funnelBay: 58,
+        patternLabel: "COSCO Twin-Island ~10k-13k TEU",
+      };
+    }
+  }
+
+  if (upperName.includes("EVER") && beam >= 47) {
+    if (loa >= 325) {
+      return {
+        bayCount: 76,
+        rowCount,
+        tierCount,
+        bridgePosition: "between-bays",
+        bridgeBay: 26,
+        separateFunnel: true,
+        funnelBay: 62,
+        patternLabel: "Evergreen Twin-Island 14k+ TEU",
+      };
+    }
+    if (loa >= 290) {
+      return {
+        bayCount: 70,
+        rowCount,
+        tierCount,
+        bridgePosition: "between-bays",
+        bridgeBay: 22,
+        separateFunnel: true,
+        funnelBay: 58,
+        patternLabel: "Evergreen Twin-Island ~10k-12k TEU",
+      };
+    }
+  }
+
+  if ((upperName.includes("CMA CGM") || upperName.includes("APL")) && beam >= 48) {
+    if (loa >= 325) {
+      return {
+        bayCount: 78,
+        rowCount,
+        tierCount,
+        bridgePosition: "between-bays",
+        bridgeBay: 26,
+        separateFunnel: true,
+        funnelBay: 64,
+        patternLabel: "CMA CGM Twin-Island 14k+ TEU",
+      };
+    }
+    if (loa >= 290) {
+      return {
+        bayCount: 70,
+        rowCount,
+        tierCount,
+        bridgePosition: "between-bays",
+        bridgeBay: 22,
+        separateFunnel: true,
+        funnelBay: 58,
+        patternLabel: "CMA CGM Twin-Island ~10k-13k TEU",
+      };
+    }
+  }
+
+  if (upperName.includes("KOTA") && beam >= 48 && loa >= 325) {
+    return {
+      bayCount: 78,
+      rowCount,
+      tierCount,
+      bridgePosition: "between-bays",
+      bridgeBay: 22,
+      separateFunnel: true,
+      funnelBay: 64,
+      patternLabel: "PIL / Kota Twin-Island 14k+ TEU",
+    };
+  }
+
+  if (upperName.includes("ZIM") && beam >= 47 && loa >= 290 && loa < 325) {
+    return {
+      bayCount: 71,
+      rowCount,
+      tierCount,
+      bridgePosition: "between-bays",
+      bridgeBay: 54,
+      separateFunnel: false,
+      patternLabel: "ZIM Neo-Panamax 1 Ilha",
+    };
+  }
+
+  if (upperName.includes("SEASPAN") && loa >= 285 && loa <= 305 && beam < 36) {
+    return {
+      bayCount: 71,
+      rowCount,
+      tierCount,
+      bridgePosition: "between-bays",
+      bridgeBay: 54,
+      separateFunnel: false,
+      patternLabel: "Seaspan Panamax 1 Ilha",
+    };
+  }
+
+  if (upperName.includes("MAERSK") && loa <= 215) {
+    return {
+      bayCount: 40,
+      rowCount,
+      tierCount,
+      bridgePosition: "all-aft",
+      separateFunnel: false,
+      patternLabel: "Maersk Feeder All-Aft",
+    };
+  }
+
+  if (upperName.includes("MAERSK") && loa >= 250 && loa <= 285) {
+    const bayCount = loa >= 265 ? 63 : 59;
+    return {
+      bayCount,
+      rowCount,
+      tierCount,
+      bridgePosition: "between-bays",
+      bridgeBay: loa >= 265 ? 50 : 46,
+      separateFunnel: false,
+      patternLabel: "Maersk Intermediário 1 Ilha",
+    };
+  }
+
+  if ((upperName.includes("CMA CGM") || upperName.includes("XIN")) && loa >= 255 && loa <= 315 && beam < 46) {
+    const bayCount = loa >= 295 ? 70 : 63;
+    return {
+      bayCount,
+      rowCount,
+      tierCount,
+      bridgePosition: "between-bays",
+      bridgeBay: snapTo40ftHatchCenter(bayCount * 0.78, bayCount),
+      separateFunnel: false,
+      patternLabel: "Panamax / Post-Panamax 1 Ilha",
+    };
+  }
+
+  // Camada 2: Fallback genérico por faixa de LOA × Boca
+  if (loa <= 225) {
+    const bayCount = loa <= 190 ? 40 : loa <= 210 ? 44 : 47;
+    return {
+      bayCount,
+      rowCount,
+      tierCount,
+      bridgePosition: "all-aft",
+      separateFunnel: false,
+      patternLabel: "Porte Pequeno / Cabotagem (All-Aft)",
+    };
+  }
+
+  if (loa <= 245) {
+    return {
+      bayCount: beam >= 35 ? 50 : 49,
+      rowCount,
+      tierCount,
+      bridgePosition: "between-bays",
+      bridgeBay: 42,
+      separateFunnel: false,
+      patternLabel: beam >= 35 ? "Médio-Pequeno Boca Larga (1 Ilha)" : "Médio-Pequeno Panamax (1 Ilha)",
+    };
+  }
+
+  if (loa >= 295 && beam >= 47) {
+    const bayCount = loa >= 325 ? 78 : 70;
+    return {
+      bayCount,
+      rowCount,
+      tierCount,
+      bridgePosition: "between-bays",
+      bridgeBay: snapTo40ftHatchCenter(bayCount * 0.31, bayCount),
+      separateFunnel: true,
+      funnelBay: snapTo40ftHatchCenter(bayCount * 0.82, bayCount),
+      patternLabel: "Neo-Panamax Twin-Island (2 Ilhas)",
+    };
+  }
+
+  const bayCount = Math.max(51, Math.min(MAX_BAY_COUNT, Math.round(loa * 0.233)));
+  return {
+    bayCount,
+    rowCount,
+    tierCount,
+    bridgePosition: "between-bays",
+    bridgeBay: snapTo40ftHatchCenter(bayCount * 0.79, bayCount),
+    separateFunnel: false,
+    patternLabel: "Panamax / Post-Panamax (1 Ilha)",
+  };
+}
+
 export function resolveVesselSuperstructure(vessel: Partial<Vessel>): VesselSuperstructure {
   const upperName = (vessel.name ?? "").toUpperCase().trim();
   const isAplNewJersey = upperName.includes("APL") && upperName.includes("NEW JERSEY");
@@ -300,11 +550,24 @@ export function resolveVesselSuperstructure(vessel: Partial<Vessel>): VesselSupe
   const isCmaCgmXiamen = upperName.includes("XIAMEN");
   const isDanube = upperName.includes("DANUBE");
   const isCoscoRhine = upperName.includes("COSCO") && upperName.includes("RHINE");
+  const isCoscoPeru = upperName.includes("COSCO") && upperName.includes("PERU");
   const isFrancoiseSagan = upperName.includes("FRANCOISE") && upperName.includes("SAGAN");
-  const hasIslandBridge = !isMaerskAcadia && (isAplNewJersey || isDusseldorf || isGuaruja || isKotaSinga || isCardiff || isZimWilmington || isPatmos || isMonteAlegre || isCmaCgmXiamen || isDanube || isCoscoRhine || isFrancoiseSagan);
+  const hasIslandBridge = !isMaerskAcadia && (isAplNewJersey || isDusseldorf || isGuaruja || isKotaSinga || isCardiff || isZimWilmington || isPatmos || isMonteAlegre || isCmaCgmXiamen || isDanube || isCoscoRhine || isCoscoPeru || isFrancoiseSagan);
+
+  const hasExplicitSuperstructure =
+    hasIslandBridge ||
+    isMaerskAcadia ||
+    vessel.isManualLayout === true ||
+    typeof vessel.bridgeBay === "number" ||
+    typeof vessel.bridgeBayStart === "number" ||
+    typeof vessel.separateFunnel === "boolean" ||
+    vessel.bridgePosition !== undefined;
+  const autoPattern = !hasExplicitSuperstructure ? resolveAutoVesselLayoutPattern(vessel) : null;
 
   const bridgePos: BridgePositionType = isMaerskAcadia
     ? "all-aft"
+    : autoPattern
+    ? autoPattern.bridgePosition
     : (vessel.bridgePosition === "between-bays" || hasIslandBridge) ? "between-bays" : "all-aft";
   const bBay = typeof vessel.bridgeBay === "number"
     ? vessel.bridgeBay
@@ -318,6 +581,8 @@ export function resolveVesselSuperstructure(vessel: Partial<Vessel>): VesselSupe
     ? 52
     : isCoscoRhine
     ? 24
+    : isCoscoPeru
+    ? 20
     : isFrancoiseSagan
     ? 56
     : isAplNewJersey
@@ -334,10 +599,14 @@ export function resolveVesselSuperstructure(vessel: Partial<Vessel>): VesselSupe
     ? 20
     : isMonteAlegre
     ? 52
+    : autoPattern?.bridgeBay !== undefined
+    ? autoPattern.bridgeBay
     : bridgePos === "between-bays"
     ? 34
     : undefined;
-  const sepFunnel = Boolean(vessel.separateFunnel) || isPatmos || isCoscoRhine;
+  const sepFunnel = vessel.separateFunnel !== undefined
+    ? Boolean(vessel.separateFunnel) || isPatmos || isCoscoRhine || isCoscoPeru
+    : (autoPattern ? autoPattern.separateFunnel : (isPatmos || isCoscoRhine || isCoscoPeru));
   const fBay = typeof vessel.funnelBay === "number"
     ? vessel.funnelBay
     : typeof vessel.funnelBayStart === "number"
@@ -346,6 +615,10 @@ export function resolveVesselSuperstructure(vessel: Partial<Vessel>): VesselSupe
     ? 48
     : isCoscoRhine
     ? 60
+    : isCoscoPeru
+    ? 64
+    : autoPattern?.funnelBay !== undefined
+    ? autoPattern.funnelBay
     : sepFunnel
     ? 54
     : undefined;
@@ -450,6 +723,7 @@ export const KNOWN_VESSEL_TYPES: Record<string, VesselType> = {
   "COSCO SHIPPING BRAZIL": "container",
   "COSCO SHIPPING CHILE": "container",
   "COSCO SHIPPING MEXICO": "container",
+  "COSCO SHIPPING PERU": "container",
   "COSCO SHIPPING RHINE": "container",
   "EVER FAIR": "container",
   "EVER FAITH": "container",
@@ -666,6 +940,31 @@ export const KNOWN_VESSEL_DEFAULTS: Record<string, Partial<Vessel>> = {
     funnelBayStart: 64,
     funnelBayEnd: 64,
     vesselType: "container",
+  },
+  "COSCO SHIPPING PERU": {
+    name: "COSCO SHIPPING PERU",
+    loa: 335.9,
+    beam: 51.0,
+    draft: 12.3,
+    bayCount: 78,
+    bays: 78,
+    rowCount: 20,
+    rows: 20,
+    tierCount: 5,
+    tiers: 5,
+    bridgePosition: "between-bays",
+    bridgeBay: 20,
+    bridgeBayStart: 20,
+    bridgeBayEnd: 20,
+    separateFunnel: true,
+    funnelBay: 64,
+    funnelBayStart: 64,
+    funnelBayEnd: 64,
+    vesselType: "container",
+    color: "blue",
+    imageUrl: "/vessels/cosco_shipping_peru.jpg",
+    marineTrafficUrl: "https://www.marinetraffic.com/en/ais/details/ships/imo:9945875",
+    isManualLayout: true,
   },
   "COSCO SHIPPING RHINE": {
     name: "COSCO SHIPPING RHINE",
@@ -1496,6 +1795,7 @@ export function isManuallyConfiguredVessel(vessel?: {
     "COSCO SHIPPING BRAZIL",
     "COSCO SHIPPING ARGENTINA",
     "COSCO SHIPPING MEXICO",
+    "COSCO SHIPPING PERU",
     "COSCO SHIPPING RHINE",
     "EVER FIT",
     "EVER FAIR",
@@ -1870,12 +2170,15 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
   const isCmaCgmXiamen = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("XIAMEN");
   const isDanube = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("DANUBE");
   const isCoscoRhine = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("COSCO") && vessel.name.toUpperCase().includes("RHINE");
+  const isCoscoPeru = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("COSCO") && vessel.name.toUpperCase().includes("PERU");
   const isFrancoiseSagan = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("FRANCOISE") && vessel.name.toUpperCase().includes("SAGAN");
   // No 3D do Fortaleza: 10 escotilhas de 40' bem distribuídas (bays 01 a 39) com vão entre bays
   // No DUSSELDORF EXPRESS: 35 bays de 20' (01 a 69), com bay 53 isolada de 20' e passadiço entre 57 e 59
   // No APL NEW JERSEY: bay 01 isolada na proa, 13 pares de 40' até 53, passadiço entre 53 e 55, 4 pares de 40' até bay 68 na popa
   // No MERCOSUL GUARUJA: bay 01 isolada na proa, 10 pares de 40' até 41, passadiço entre 41 e 43, 2 pares de 40' na ré (43-45 e 47-49)
   // No DALIAN EXPRESS: 38 bays de 20' (01 a 75), bay 01 isolada, 7 pares até 29, bay 31 isolada, 7 pares até 59, passadiço entre 59 e 61, 4 pares até 75
+  const autoPattern = !isManuallyConfiguredVessel(vessel) ? resolveAutoVesselLayoutPattern(vessel) : null;
+  const effectiveBayCount = vessel.bayCount ?? vessel.bays ?? vessel.maxBayNumber ?? autoPattern?.bayCount;
   const bays = isFortaleza
     ? Array.from({ length: 20 }, (_, index) => index * 2 + 1)
     : isDalianExpress
@@ -1984,10 +2287,12 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
         65, 67,
         69, 70,
       ]
+    : isCoscoPeru
+    ? bayNumberSequence(78)
     : isMercosulGuaruja
     ? Array.from({ length: 25 }, (_, index) => index * 2 + 1)
-    : bayNumberSequence(vessel.bayCount ?? vessel.bays ?? vessel.maxBayNumber, vessel.name);
-  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube && !isCoscoRhine && !isFrancoiseSagan;
+    : bayNumberSequence(effectiveBayCount, vessel.name);
+  const isAllAft = config.bridgePosition === "all-aft" && !isAplNewJersey && !isDusseldorf && !isMercosulGuaruja && !isKotaSinga && !isCardiff && !isZimWilmington && !isDalianExpress && !isCmaCgmXiamen && !isDanube && !isCoscoRhine && !isCoscoPeru && !isFrancoiseSagan;
 
   const bowInset = isFortaleza ? Math.min(16, loa * 0.09) : Math.min(23, loa * 0.16);
   const aftHouseW = isFortaleza ? 13.5 : Math.max(12, Math.min(24, loa * 0.065));
@@ -2007,7 +2312,8 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
     vessel.name.toUpperCase().includes("BRASIL") ||
     vessel.name.toUpperCase().includes("ARGENTINA") ||
     vessel.name.toUpperCase().includes("URUGUAY") ||
-    vessel.name.toUpperCase().includes("MEXICO")
+    vessel.name.toUpperCase().includes("MEXICO") ||
+    vessel.name.toUpperCase().includes("PERU")
   );
   const isCmaCgmClass = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("CMA CGM") && (
     vessel.name.toUpperCase().includes("KRYPTON") ||
@@ -2047,7 +2353,7 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
   const hasSpecialBridge55_57 = (isNykRumina || isSeaspanEmpire || isZimWilmington || isFrancoiseSagan) && idx55 !== -1 && idx57 !== -1;
   const hasKotaElokBridge = isKotaElok && idx23 !== -1 && idx25 !== -1;
   const hasFreeportBridge = isMaerskFreeport && idx47 !== -1 && idx49 !== -1;
-  const hasPatmosBridge = isPatmosExpress && idx19 !== -1 && idx21 !== -1;
+  const hasPatmosBridge = (isPatmosExpress || isCoscoPeru) && idx19 !== -1 && idx21 !== -1;
   const hasPatmosFunnel = isPatmosExpress && config.separateFunnel && idx47 !== -1 && idx49 !== -1;
   const hasMonteAlegreBridge = isMonteAlegre && idx51 !== -1 && idx53 !== -1;
   const hasDusseldorfBridge = isDusseldorf && idx57 !== -1 && idx59 !== -1;
@@ -2061,7 +2367,7 @@ export function getVesselContainerDeckPlan(vessel: Partial<Vessel>): VesselConta
   const hasCoscoRhineBridge = isCoscoRhine && idx23 !== -1 && idx25 !== -1;
   const hasCoscoRhineFunnel = isCoscoRhine && config.separateFunnel && idx59 !== -1 && idx61 !== -1;
 
-  const isEverFitClass = typeof vessel.name === "string" && vessel.name.toUpperCase().includes("EVER") && (
+  const isEverFitClass = typeof vessel.name === "string" && (vessel.loa ?? 334) >= 320 && vessel.name.toUpperCase().includes("EVER") && (
     vessel.name.toUpperCase().includes("FIT") ||
     vessel.name.toUpperCase().includes("FAR") ||
     vessel.name.toUpperCase().includes("FAME") ||
@@ -3612,6 +3918,7 @@ export function normalizeScenario(value: unknown): Scenario | null {
       (upperName.includes("VERACRUZ") ? KNOWN_VESSEL_DEFAULTS["CMA CGM VERACRUZ"] :
       isFortaleza ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["MERCOSUL FORTALEZA"]) :
       (upperName.includes("COSCO") && upperName.includes("RHINE")) ? KNOWN_VESSEL_DEFAULTS["COSCO SHIPPING RHINE"] :
+      (upperName.includes("COSCO") && upperName.includes("PERU")) ? KNOWN_VESSEL_DEFAULTS["COSCO SHIPPING PERU"] :
       (upperName.includes("COSCO") && (upperName.includes("CHILE") || upperName.includes("BRAZIL") || upperName.includes("BRASIL") || upperName.includes("ARGENTINA") || upperName.includes("URUGUAY") || upperName.includes("MEXICO"))) ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["COSCO SHIPPING BRAZIL"]) :
       (upperName.includes("EVER") && (upperName.includes("FIT") || upperName.includes("FAR") || upperName.includes("FAME") || upperName.includes("FAIR") || upperName.includes("FAITH") || upperName.includes("FASHION") || upperName.includes("FORTUNE"))) ? (KNOWN_VESSEL_DEFAULTS[upperName] ?? KNOWN_VESSEL_DEFAULTS["EVER FIT"]) :
       upperName.includes("ACADIA") ? KNOWN_VESSEL_DEFAULTS["MAERSK ACADIA"] :
@@ -3647,15 +3954,18 @@ export function normalizeScenario(value: unknown): Scenario | null {
       ? 5
       : normalizeTierCount(rawTierCount !== undefined ? rawTierCount : knownDefault?.tierCount);
     const hasExplicitBridge = typeof (raw as any).bridgeBay === "number" || typeof (raw as any).bridgeBayStart === "number";
+    const isLegacyUnconfiguredDefault = !isManualLayoutVessel && !knownDefault && !(raw as any).isManualLayout && rawBayCount === undefined && !hasExplicitBridge && (raw as any).bridgePosition === "all-aft" && !(raw as any).separateFunnel;
     const bridgePosition = isFortaleza
       ? "all-aft"
       : (isManualLayoutVessel && knownDefault?.bridgePosition
       ? knownDefault.bridgePosition
+      : isLegacyUnconfiguredDefault
+      ? undefined
       : (raw as any).bridgePosition === "between-bays"
       ? "between-bays"
       : hasExplicitBridge
       ? ((raw as any).bridgePosition ?? "all-aft")
-      : (knownDefault?.bridgePosition ?? (raw as any).bridgePosition ?? "all-aft"));
+      : (knownDefault?.bridgePosition ?? (raw as any).bridgePosition));
     const bridgeBay = (isManualLayoutVessel && knownDefault?.bridgeBay !== undefined)
       ? knownDefault.bridgeBay
       : typeof (raw as any).bridgeBay === "number"
@@ -3675,9 +3985,11 @@ export function normalizeScenario(value: unknown): Scenario | null {
       : bridgeBay ?? knownDefault?.bridgeBayEnd;
     const separateFunnel = isManualLayoutVessel && knownDefault?.separateFunnel !== undefined
       ? Boolean(knownDefault.separateFunnel)
+      : isLegacyUnconfiguredDefault
+      ? undefined
       : (raw as any).separateFunnel !== undefined
       ? Boolean((raw as any).separateFunnel)
-      : Boolean(knownDefault?.separateFunnel);
+      : knownDefault?.separateFunnel;
     const funnelBay = (isManualLayoutVessel && knownDefault?.funnelBay !== undefined)
       ? knownDefault.funnelBay
       : typeof (raw as any).funnelBay === "number"
