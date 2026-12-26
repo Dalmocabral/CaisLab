@@ -1,5 +1,5 @@
 {
-  "updatedAt": "26/12/2026 03:49",
+  "updatedAt": "26/12/2026 10:43",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 6,
   "maneuvers": [
@@ -24,7 +24,7 @@
       "operator": "MSK",
       "deadline": "24/12/26 12:00",
       "gateOpening": "20/12/26 07:00",
-      "lineupBerth": "TECON1.1"
+      "lineupBerth": "TECON1.2"
     },
     {
       "dateTime": "26/12 17:30",
