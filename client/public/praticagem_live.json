@@ -1,10 +1,10 @@
 {
-  "updatedAt": "27/12/2026 07:57",
+  "updatedAt": "27/12/2026 15:02",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 5,
   "maneuvers": [
     {
-      "dateTime": "27/12 18:30",
+      "dateTime": "27/12 17:30",
       "name": "AKTEA",
       "draft": 6.6,
       "loa": 182.97,
@@ -47,7 +47,7 @@
       "operator": "CMA",
       "deadline": "24/12/26 12:00",
       "gateOpening": "20/12/26 16:00",
-      "lineupBerth": "TECON1.1"
+      "lineupBerth": "TECON1.2"
     },
     {
       "dateTime": "30/12 05:30",
