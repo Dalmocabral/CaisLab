@@ -1,7 +1,7 @@
 {
-  "updatedAt": "27/12/2026 15:02",
+  "updatedAt": "27/12/2026 20:15",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 5,
+  "count": 6,
   "maneuvers": [
     {
       "dateTime": "27/12 17:30",
@@ -47,6 +47,29 @@
       "operator": "CMA",
       "deadline": "24/12/26 12:00",
       "gateOpening": "20/12/26 16:00",
+      "lineupBerth": "TECON1.2"
+    },
+    {
+      "dateTime": "28/12 23:00",
+      "name": "MAERSK MONTE ALEGRE",
+      "draft": 12.6,
+      "loa": 272.05,
+      "beam": 40.0,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONTPROLONG",
+      "berthingSide": "boreste",
+      "imo": "9348065",
+      "type": "CONTAINER SHIP (FULLY CELLULAR)",
+      "flag": "SINGAPORE",
+      "terminal": "rio",
+      "service": "TANGO",
+      "serviceFull": "TANGO NB - ECNA TANGO",
+      "consorcio": "Hapag-Lloyd / Maersk",
+      "voyage": "651N",
+      "operator": "MSK",
+      "deadline": "24/12/26 12:00",
+      "gateOpening": "22/12/26 21:00",
       "lineupBerth": "TECON1.2"
     },
     {
