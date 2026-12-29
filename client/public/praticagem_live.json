@@ -1,10 +1,10 @@
 {
-  "updatedAt": "28/12/2026 20:27",
+  "updatedAt": "29/12/2026 04:04",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 7,
   "maneuvers": [
     {
-      "dateTime": "29/12 09:30",
+      "dateTime": "29/12 10:00",
       "name": "MAERSK MONTE ALEGRE",
       "draft": 11.3,
       "loa": 272.05,
@@ -27,7 +27,7 @@
       "lineupBerth": "TECON1.2"
     },
     {
-      "dateTime": "29/12 11:00",
+      "dateTime": "29/12 11:30",
       "name": "UAL FORTITUDE",
       "draft": 5.1,
       "loa": 138.87,
@@ -50,7 +50,7 @@
       "lineupBerth": "TECON1.1"
     },
     {
-      "dateTime": "29/12 12:30",
+      "dateTime": "29/12 13:00",
       "name": "LOG-IN PANTANAL",
       "draft": 8.0,
       "loa": 182.47,
@@ -70,7 +70,7 @@
       "operator": "LOG",
       "deadline": "23/12/26 18:00",
       "gateOpening": "19/12/26 06:00",
-      "lineupBerth": "TECON1.1"
+      "lineupBerth": "PROLONGAM"
     },
     {
       "dateTime": "30/12 05:30",
