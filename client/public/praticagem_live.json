@@ -1,7 +1,7 @@
 {
-  "updatedAt": "30/12/2026 18:52",
+  "updatedAt": "31/12/2026 00:44",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 8,
+  "count": 9,
   "maneuvers": [
     {
       "dateTime": "31/12 07:00",
@@ -24,6 +24,29 @@
       "operator": "ALI",
       "deadline": "30/12/26 17:00",
       "gateOpening": "25/12/26 00:01",
+      "lineupBerth": "TECON1.1"
+    },
+    {
+      "dateTime": "01/01 14:30",
+      "name": "UAL HARRIER",
+      "draft": 6.5,
+      "loa": 109.95,
+      "beam": 17.4,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONT1",
+      "berthingSide": "boreste",
+      "imo": "9594303",
+      "type": "GENERAL CARGO SHIP",
+      "flag": "ANTIGUA & BARBUDA",
+      "terminal": "rio",
+      "service": "BREAK BULK",
+      "serviceFull": "BREAK BULK",
+      "consorcio": "Carga Geral / Breakbulk",
+      "voyage": "126188",
+      "operator": "UVA",
+      "deadline": "31/12/26 12:00",
+      "gateOpening": "25/12/26 03:00",
       "lineupBerth": "TECON1.1"
     },
     {
