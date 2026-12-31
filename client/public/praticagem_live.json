@@ -1,5 +1,5 @@
 {
-  "updatedAt": "31/12/2026 00:44",
+  "updatedAt": "31/12/2026 08:47",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 9,
   "maneuvers": [
@@ -24,7 +24,7 @@
       "operator": "ALI",
       "deadline": "30/12/26 17:00",
       "gateOpening": "25/12/26 00:01",
-      "lineupBerth": "TECON1.1"
+      "lineupBerth": "TECON1.2"
     },
     {
       "dateTime": "01/01 14:30",
