@@ -1,7 +1,7 @@
 {
-  "updatedAt": "01/01/2027 04:38",
+  "updatedAt": "01/01/2027 14:10",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 8,
+  "count": 9,
   "maneuvers": [
     {
       "dateTime": "01/01 14:30",
@@ -70,6 +70,29 @@
       "operator": "MER",
       "deadline": "25/12/26 12:00",
       "gateOpening": "22/12/26 06:00",
+      "lineupBerth": ""
+    },
+    {
+      "dateTime": "03/01 05:30",
+      "name": "CARDIFF",
+      "draft": 14.25,
+      "loa": 270.9,
+      "beam": 42.8,
+      "maneuver": "E",
+      "berthFrom": "",
+      "berthTo": "TECONT1",
+      "berthingSide": "boreste",
+      "imo": "9629457",
+      "type": "CONTAINER SHIP (FULLY CELLULAR)",
+      "flag": "LIBERIA",
+      "terminal": "rio",
+      "service": "BRAZEX",
+      "serviceFull": "BRAZEX",
+      "consorcio": "CMA CGM / COSCO (Slot Maersk - ONE)",
+      "voyage": "0GBH7N1MA",
+      "operator": "CMA",
+      "deadline": "31/12/26 12:00",
+      "gateOpening": "27/12/26 00:01",
       "lineupBerth": ""
     },
     {
