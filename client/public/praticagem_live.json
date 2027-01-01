@@ -1,33 +1,10 @@
 {
-  "updatedAt": "01/01/2027 14:10",
+  "updatedAt": "01/01/2027 21:53",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 9,
+  "count": 8,
   "maneuvers": [
     {
-      "dateTime": "01/01 14:30",
-      "name": "UAL HARRIER",
-      "draft": 6.5,
-      "loa": 109.95,
-      "beam": 17.4,
-      "maneuver": "E",
-      "berthFrom": "",
-      "berthTo": "TECONT1",
-      "berthingSide": "boreste",
-      "imo": "9594303",
-      "type": "GENERAL CARGO SHIP",
-      "flag": "ANTIGUA & BARBUDA",
-      "terminal": "rio",
-      "service": "BREAK BULK",
-      "serviceFull": "BREAK BULK",
-      "consorcio": "Carga Geral / Breakbulk",
-      "voyage": "126188",
-      "operator": "UVA",
-      "deadline": "31/12/26 12:00",
-      "gateOpening": "25/12/26 03:00",
-      "lineupBerth": "TECON1.1"
-    },
-    {
-      "dateTime": "01/01 19:30",
+      "dateTime": "01/01 20:00",
       "name": "MERCOSUL SANTOS",
       "draft": 11.0,
       "loa": 210.54,
@@ -47,7 +24,7 @@
       "operator": "MER",
       "deadline": "01/01/27 17:00",
       "gateOpening": "01/01/27 17:00",
-      "lineupBerth": ""
+      "lineupBerth": "PROLONGAM"
     },
     {
       "dateTime": "02/01 13:00",
