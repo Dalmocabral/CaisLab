@@ -1,31 +1,8 @@
 {
-  "updatedAt": "01/01/2027 21:53",
+  "updatedAt": "02/01/2027 02:20",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
-  "count": 8,
+  "count": 7,
   "maneuvers": [
-    {
-      "dateTime": "01/01 20:00",
-      "name": "MERCOSUL SANTOS",
-      "draft": 11.0,
-      "loa": 210.54,
-      "beam": 29.88,
-      "maneuver": "E",
-      "berthFrom": "",
-      "berthTo": "TECONTPROLONG",
-      "berthingSide": "boreste",
-      "imo": "9356153",
-      "type": "CONTAINER SHIP (FULLY CELLULAR)",
-      "flag": "BRAZIL",
-      "terminal": "rio",
-      "service": "EXTRA CALL",
-      "serviceFull": "EXTRA CALL",
-      "consorcio": "Chamada Extra / Oportunidade",
-      "voyage": "PUM1A0S99",
-      "operator": "MER",
-      "deadline": "01/01/27 17:00",
-      "gateOpening": "01/01/27 17:00",
-      "lineupBerth": "PROLONGAM"
-    },
     {
       "dateTime": "02/01 13:00",
       "name": "CMA CGM SANTOS",
