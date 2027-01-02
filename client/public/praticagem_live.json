@@ -1,12 +1,12 @@
 {
-  "updatedAt": "02/01/2027 02:20",
+  "updatedAt": "02/01/2027 10:58",
   "terminal": "Tecon Rio (Prolongamento / Tecon 1)",
   "count": 7,
   "maneuvers": [
     {
-      "dateTime": "02/01 13:00",
+      "dateTime": "02/01 11:00",
       "name": "CMA CGM SANTOS",
-      "draft": 11.0,
+      "draft": 10.7,
       "loa": 228.0,
       "beam": 37.37,
       "maneuver": "E",
